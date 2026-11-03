@@ -332,6 +332,29 @@ def check_linter_behavior():
             log("Linter failed to catch critical-identifier-truncate in high-density file!", "FAIL")
             return False
 
+        # Test elayadesign numerical & anti-cliche rules: banned-italic, banned-background-gradient, banned-single-border
+        elaya_bad_file = os.path.join(temp_dir, "bad_elaya.tsx")
+        with open(elaya_bad_file, "w", encoding="utf-8") as f:
+            f.write(
+                'export function BadElaya() {\n'
+                '  return (\n'
+                '    <div className="bg-gradient-to-r border-b">\n'
+                '      <span className="italic">Elaya anti-pattern</span>\n'
+                '    </div>\n'
+                '  );\n'
+                '}\n'
+            )
+        res_elaya = subprocess.run([sys.executable, linter_path, elaya_bad_file], capture_output=True, text=True)
+        if "banned-italic" not in res_elaya.stdout:
+            log("Linter failed to catch banned-italic in bad_elaya.tsx!", "FAIL")
+            return False
+        if "banned-background-gradient" not in res_elaya.stdout:
+            log("Linter failed to catch banned-background-gradient in bad_elaya.tsx!", "FAIL")
+            return False
+        if "banned-single-border" not in res_elaya.stdout:
+            log("Linter failed to catch banned-single-border in bad_elaya.tsx!", "FAIL")
+            return False
+
         # Test motion linter behavior: layout-thrashing violation vs valid spatial and state feedback transitions
         motion_bad_file = os.path.join(temp_dir, "bad_motion.tsx")
         with open(motion_bad_file, "w", encoding="utf-8") as f:
