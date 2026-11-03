@@ -45,36 +45,10 @@ Integrates proven design engineering standards from the open-source ecosystem (`
 
 > **Zero Repo Pollution**: Static guidelines (`notes/*.md`, `fonts/` guides, `REVIEW_CHECKLIST.md`, `COMPONENTS.md`) remain isolated in the global skill and are referenced Just-In-Time (JIT) without cluttering the project codebase.
 
-## 2. Initialization & Preset Scaffolding
-
-Run the framework adapter with an optional domain preset (defaults to `.design`, falls back to existing `reference`):
-
-```powershell
-# Standard Single App
-python "$env:USERPROFILE/.gemini/config/skills/init-design-reference/scripts/adapter.py" --preset b2b-dense
-
-# Workspace Monorepo Target
-python "$env:USERPROFILE/.gemini/config/skills/init-design-reference/scripts/adapter.py" --preset b2b-dense --app apps/web
-
-# Explicit CSS Entrypoint Override
-python "$env:USERPROFILE/.gemini/config/skills/init-design-reference/scripts/adapter.py" --css src/styles/main.css
-```
-
-### Available Presets (`--preset`)
-- `default`: Balanced modern SaaS baseline (Variance 5, Density 7, Motion 4)
-- `b2b-dense`: High-density data views & telemetry (Variance 3, Density 9, Motion 2) — **Data Preservation Mandate**: "핵심 데이터 무단 생략 금지 + 단위 면적당 유효 정보 수용 극대화", 주요 보조 지표 및 상태값 필수 수납, `max-w-7xl` 인위적 폭 제한 지양 및 `w-full` 전폭 확장, 수치 우측 정렬(`text-right`), 위험도/우선순위(Severity/Priority-first) 정렬
-- `editorial-minimal`: Airy asymmetric showcase & landing (Variance 8, Density 3, Motion 5)
-- `technical-mono`: Terminal/developer tool aesthetic (Variance 4, Density 8, Motion 1)
-- `apple-fluid`: Tactile spring physics & fluid gestures (Variance 6, Density 5, Motion 9)
-
-Use `--force` or `-f` to overwrite existing templates. `--app <dir>` specifies the workspace subproject, and `--css <path>` specifies the CSS entrypoint.
-
----
-
-## 3. Smart Alignment & Autonomous 5-Gate Self-Driving Loop
+## 2. Smart Alignment & Autonomous 5-Gate Self-Driving Loop
 
 The development lifecycle enforces a strict **Golden Boundary**:
-- **Gate 0 (High-Touch)**: Plain-language collaborative alignment & user confirmation gate.
+- **Gate 0 (High-Touch Probe)**: Plain-language collaborative alignment & user confirmation gate. **Never run scaffolding before explicit user approval.**
 - **Gates 1~4 (Zero-Touch Self-Driving)**: Fully autonomous orchestration loop (Skeleton -> Bind -> Self-Healing Lint -> Vision Capture) executed without human interruption.
 
 ```
@@ -146,9 +120,16 @@ The development lifecycle enforces a strict **Golden Boundary**:
    - **MANDATORY**: 사용자 승인(Approval) 이전에는 `adapter.py` 실행이나 파일 생성을 하지 않는다.
 
 5. **Deterministic Hard-Guard & Token Injection**:
-   - 승인 후 스캐폴딩 실행:
+   - 사용자 승인 후 스캐폴딩 실행 (사용 가능한 프리셋: `default`, `b2b-dense`, `editorial-minimal`, `technical-mono`, `apple-fluid`):
      ```powershell
+     # Standard Single App
      python scripts/adapter.py --preset <base-preset> --dials <v,d,m>
+
+     # Workspace Monorepo Target
+     python scripts/adapter.py --preset <base-preset> --dials <v,d,m> --app apps/web
+
+     # Explicit CSS Entrypoint Override
+     python scripts/adapter.py --preset <base-preset> --dials <v,d,m> --css src/styles/main.css
      ```
    - **Token Injection Mandate**: 기존 프로젝트 토큰이 없는 신규 스캐폴딩의 경우, 사용자와 합의된 고유 브랜드 컬러 및 폰트를 `.design/tokens/colors.json`, `typography.json`에 직접 반영하고 CSS 브리지를 재생성(`python scripts/adapter.py --bridge-only`)한다. 기존 프로젝트에 커스텀 디자인 시스템(CSS 변수, Tailwind 테마)이 확립된 경우 앞선 전수 매핑 프로토콜에 따라 기존 값을 토큰 파일들에 전사하여 완전히 보존한다.
    - 스펙 검증 하드가드 실행:
@@ -180,6 +161,13 @@ Gate 0 승인 즉시 Phase 1부터 Phase 4까지 중간 질문 없이 한 호흡
   - 컴포넌트 상호작용 설계 시 `templates/notes/interaction.md`를 JIT 참조한다.
   - 공간 이동은 GPU 가속 속성(`transform`, `opacity`, `filter`), 상태 피드백은 페인트 속성(`color`, `background-color`, `border-color`, `box-shadow`)으로 한정하며 `prefers-reduced-motion` 대등성을 보장한다.
 - **Strict Rule (하드 제약)**: 하드코딩된 hex 코드(`#6366f1`) 또는 임의의 Tailwind 기본 색상(`bg-slate-900`) 직접 사용 금지.
+- **elayadesign Anti-Slop Numerical Guardrails**:
+  - **Spacing Scale (13-Step Exact Scale)**: `0, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 80, 96px` (임의의 비표준 `p-[13px]`, `gap-[18px]` 등 사용 금지).
+  - **Nested Border Radius Formula**: 부모 카드-자식 요소 중첩 시 `inner_radius = outer_radius - padding` (0 이하이면 0) 공식 엄격 적용. 동일 반경 중첩 코너 왜곡 차단.
+  - **Strict Typography**: 단일 폰트 패밀리 기본. `italic` 절대 금지. `font-light`, `font-black` 금지. 헤딩 가로폭 최대 `max-w-[680px]` 제한(가로로 무한히 늘어지는 AI 슬롭 방지).
+  - **Solid Surfaces & Backgrounds**: 배경 전면 그라디언트(`bg-gradient-to-...`) 절대 금지. 배경과 카드는 항상 솔리드 컬러(`bg-background`, `bg-surface`).
+  - **Uniform Borders**: 단면 보더(`border-t`, `border-b`)를 통한 카드 분리 지양. 균일한 4면 보더(`border`) 또는 솔리드 명도 대비 활용.
+  - **Anti-Cliche Content**: 가짜 짝수/상투어("Why Choose Us", "Supercharge your workflow") 배제, 도메인 고유 맥락 중심 콘텐츠 구성.
 
 #### Phase 3: Deterministic Lint & Self-Healing Loop (Critique)
 - 정적 린터 실행:
