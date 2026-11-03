@@ -10,8 +10,9 @@
     "muted": "#71717a"
   },
   "accent": {
-    "primary": "#2563eb",
-    "hover": "#1d4ed8"
+    "primary": "#f4f4f5",
+    "hover": "#e4e4e7",
+    "foreground": "#09090b"
   },
   "border": {
     "subtle": "#18181b",

@@ -506,7 +506,8 @@ def generate_css_bridges(target_dir, style_engine, force=False):
     bg_surface_secondary = colors.get("background", {}).get("secondary", "#121215")
     text_primary = colors.get("text", {}).get("primary", "#fafafa")
     text_muted = colors.get("text", {}).get("muted", "#71717a")
-    accent_primary = colors.get("accent", {}).get("primary", "#2563eb")
+    accent_primary = colors.get("accent", {}).get("primary", "#f4f4f5")
+    accent_foreground = colors.get("accent", {}).get("foreground", "#09090b" if accent_primary.lower() in ["#f4f4f5", "#ffffff", "#fafafa", "#e4e4e7"] else "#ffffff")
     border_default = colors.get("border", {}).get("default", "#27272a")
     border_subtle = colors.get("border", {}).get("subtle", "#18181b")
     border_strong = colors.get("border", {}).get("strong", "#3f3f46")
@@ -538,7 +539,8 @@ def generate_css_bridges(target_dir, style_engine, force=False):
         f"  --border-subtle: {border_subtle};",
         f"  --border-strong: {border_strong};",
         f"  --primary: {accent_primary};",
-        f"  --primary-foreground: #ffffff;",
+        f"  --primary-foreground: {accent_foreground};",
+        f"  --accent-foreground: {accent_foreground};",
         f"  --danger: {status_error};",
         f"  --danger-foreground: #ffffff;",
         f"  --status-error: {status_error};",
