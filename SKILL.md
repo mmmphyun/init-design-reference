@@ -7,7 +7,7 @@ description: Scaffolds a production-grade UI design reference, pattern architect
 
 Scaffolds a `.design/` directory structure within the project root to enforce deterministic design constraints, anti-cliché standards, pattern recipes, and closed-loop visual verification.
 
-Integrates proven design engineering standards from the open-source ecosystem (`shadcn/ui`, `emilkowalski/apple-design`, `MengTo/beautiful-shadows`, `addyosmani/accessibility`, `Superfuture/design-review`, `pbakaus/impeccable`, `plugin87/ux-ui-agent-skills`, `vercel-labs/web-interface-guidelines`, `jakubkrehel/skills`, `wshobson/interaction-design`). See `NOTICE.md` for license notices.
+Integrates proven design engineering standards from the open-source ecosystem (`shadcn/ui`, `emilkowalski/apple-design`, `MengTo/beautiful-shadows`, `addyosmani/accessibility`, `Superfuture/design-review`, `pbakaus/impeccable`, `plugin87/ux-ui-agent-skills`, `vercel-labs/web-interface-guidelines`, `jakubkrehel/skills`, `wshobson/interaction-design`, `elayadesign/ai-design-skills`). See `NOTICE.md` for license notices.
 
 ### Framework Support & Architecture Neutrality
 - **Tier 1 Supported Stacks**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS.

@@ -341,3 +341,29 @@ This project incorporates, adapts, and builds upon ideas, architectures, specifi
   The above copyright notice and this permission notice shall be included in all
   copies or substantial portions of the Software.
   ```
+
+
+---
+
+## 17. elayadesign/ai-design-skills
+- **Author**: Elaya Design
+- **Repository**: [https://github.com/elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills)
+- **License**: MIT License
+- **Usage in this project**:
+  - Deterministic numerical constraint rules (13-step exact spacing scale, nested border radius formula `inner = outer - padding`, heading max-width `max-w-[680px]`), anti-cliché typography rules (prohibition of italic fonts, single font family default), and surface/border rules (solid background requirement, single-sided border prohibition) incorporated into `scripts/lint_ui.py` and `SKILL.md`.
+- **Notice**:
+  ```
+  MIT License
+
+  Copyright (c) 2025 Elaya Design
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  ```
