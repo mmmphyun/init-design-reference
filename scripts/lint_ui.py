@@ -78,6 +78,12 @@ def get_rule_suggestion(rule_id: str) -> str:
         return "Use 'h-1.5' (6px) or larger for functional indicator visibility"
     if rule_id == "critical-identifier-truncate":
         return "Remove 'truncate' and fixed 'max-w-[...]' to ensure full visibility of critical identifiers"
+    if rule_id == "banned-italic":
+        return "Remove 'italic' class; UI interfaces must not use italic typography (elayadesign guideline)"
+    if rule_id == "banned-single-border":
+        return "Replace single-sided border with full uniform border or solid surface contrast (elayadesign guideline)"
+    if rule_id == "banned-background-gradient":
+        return "Use solid background surface (bg-surface / bg-background) instead of background gradient (elayadesign guideline)"
     return ""
 
 # Supported file extensions for frontend source code
@@ -127,6 +133,30 @@ RULES: List[Rule] = [
         severity="WARN",
         message="Excessive bubble-like card curvature (rounded-3xl/rounded-[32px+]). Enforce reference/tokens/radii.json.",
         pattern=re.compile(r"\brounded-(?:3xl|\[(?:[3-9][0-9]|1[0-9]{2})px\])\b")
+    ),
+
+    # 4b. Banned Typography: Italic (elayadesign rule)
+    Rule(
+        rule_id="banned-italic",
+        severity="WARN",
+        message="Italic font detected. UI design must not use italic typography (elayadesign rule).",
+        pattern=re.compile(r"\bitalic\b|font-style:\s*italic")
+    ),
+
+    # 4c. Banned Background Gradient (elayadesign rule: Backgrounds are always solid colors)
+    Rule(
+        rule_id="banned-background-gradient",
+        severity="WARN",
+        message="Background gradient detected. Backgrounds and surfaces must be solid colors (elayadesign rule).",
+        pattern=re.compile(r"\bbg-gradient-to-[trbl]{1,2}\b")
+    ),
+
+    # 4d. Banned Single-sided Border (elayadesign rule: Never use single border side)
+    Rule(
+        rule_id="banned-single-border",
+        severity="WARN",
+        message="Single-sided border detected (border-t/b/l/r). Cards and sections should use uniform borders or solid surface contrast.",
+        pattern=re.compile(r"\bborder-[trbl](?:-\d+|-[a-z]+-\d+)?\b")
     ),
 
     # 5. Meaningless Ambient Glow Blur
