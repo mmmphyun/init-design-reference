@@ -355,6 +355,33 @@ def check_linter_behavior():
             log("Linter failed to catch banned-single-border in bad_elaya.tsx!", "FAIL")
             return False
 
+        # Test heydamir/unslop rules: cliche-gradient-text, cliche-colored-glow, cliche-emoji-icon, cliche-hype-copy
+        unslop_bad_file = os.path.join(temp_dir, "bad_unslop.tsx")
+        with open(unslop_bad_file, "w", encoding="utf-8") as f:
+            f.write(
+                'export function BadUnslop() {\n'
+                '  return (\n'
+                '    <div className="shadow-[0_0_25px_#a855f7]">\n'
+                '      <h2 className="bg-clip-text text-transparent bg-gradient-to-r">Supercharge your workflow</h2>\n'
+                '      <button><span>✨</span> Upgrade now</button>\n'
+                '    </div>\n'
+                '  );\n'
+                '}\n'
+            )
+        res_unslop = subprocess.run([sys.executable, linter_path, unslop_bad_file], capture_output=True, text=True)
+        if "cliche-gradient-text" not in res_unslop.stdout:
+            log("Linter failed to catch cliche-gradient-text in bad_unslop.tsx!", "FAIL")
+            return False
+        if "cliche-colored-glow" not in res_unslop.stdout:
+            log("Linter failed to catch cliche-colored-glow in bad_unslop.tsx!", "FAIL")
+            return False
+        if "cliche-emoji-icon" not in res_unslop.stdout:
+            log("Linter failed to catch cliche-emoji-icon in bad_unslop.tsx!", "FAIL")
+            return False
+        if "cliche-hype-copy" not in res_unslop.stdout:
+            log("Linter failed to catch cliche-hype-copy in bad_unslop.tsx!", "FAIL")
+            return False
+
         # Test motion linter behavior: layout-thrashing violation vs valid spatial and state feedback transitions
         motion_bad_file = os.path.join(temp_dir, "bad_motion.tsx")
         with open(motion_bad_file, "w", encoding="utf-8") as f:
