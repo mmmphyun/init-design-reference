@@ -1,5 +1,5 @@
 # UI Review & Verification Checklist
-<!-- Derived from Superfuture/design-review (MIT License), addyosmani/web-quality-skills (MIT License), plugin87/ux-ui-agent-skills (MIT License), pbakaus/impeccable (Apache-2.0), and vercel-labs/web-interface-guidelines (MIT License) -->
+<!-- Derived from Superfuture/design-review (MIT License), addyosmani/web-quality-skills (MIT License), plugin87/ux-ui-agent-skills (MIT License), pbakaus/impeccable (Apache-2.0), vercel-labs/web-interface-guidelines (MIT License), and heydamir/unslop (CC BY 4.0) -->
 
 Complete this checklist prior to submitting or committing UI code changes.
 
@@ -64,6 +64,40 @@ Complete this checklist prior to submitting or committing UI code changes.
   - 0건(Empty) 또는 수천 건의 데이터, 극단적으로 긴 텍스트 입력 시 레이아웃이 깨지지 않는가?
   - 모바일에서 입력 폼 터치 시 불필요한 확대나 가로 스크롤 흔들림이 발생하지 않는가?
 
+### 2-4. unslop 9-Pass Redline & Quiet Chrome 체계 (체계적 슬롭 박멸 및 크래프트 검증)
+> **핵심 철학 (The Economics of Richness)**: 슬롭은 크롬(배경, 보더, 버튼, 라벨)에 색상·그라디언트·글로우를 남발합니다. 크래프트는 크롬을 정숙하게(`Quiet Chrome`) 가라앉히고, 시각적 풍요로움을 단 1-2개의 실제 콘텐츠(정밀한 차트, 실측 렌더링 객체: `One Bright Element`)에 집중시킵니다.
+
+Phase 4 시각 검토 시 에이전트는 다음 **9대 순차 레드라인 패스** 순서로 화면을 정밀 점검합니다:
+1. **Spacing (간격)**:
+   - 4px 배수 그리드 준수.
+   - 요소 내부 패딩 대비 요소 간 간격 비율이 시각적 위계를 명확히 설명하는가?
+2. **Color (색상)**:
+   - 크롬 표면은 단일 중립 램프(Graphite, Warm, Ink)를 유지하는가?
+   - 액센트 컬러는 주요 액션, 선택 상태, 핵심 지표 1개에만 절제되어 사용되었는가?
+   - 표면 색상 그라디언트, 그라디언트 텍스트, 네온 글로우, 색상 그림자가 완전히 배제되었는가?
+   - 크롬 테두리는 6-10% 불투명도의 극도로 얇은 헤어라인을 유지하는가?
+3. **Icons (아이콘)**:
+   - 라벨이나 버튼 내에 장식용 이모지가 방치되어 있지 않은가?
+   - 동일한 세트(예: Lucide)의 16px 또는 18px (stroke 1.5) 단일 라인 아이콘으로 통일되었는가?
+   - 아이콘이 독자적 색상을 갖지 않고 텍스트 역할(secondary/muted) 색상을 상속받는가?
+4. **Copy (카피)**:
+   - 공허한 환영 인사(`Welcome back 👋`) 대신 명확한 컨텍스트(페이지명, 조회 기간)를 표시하는가?
+   - UI 텍스트에 느낌표(`!`, `!!`)가 전면 배제되었는가?
+   - 제목, 라벨, 버튼 끝에 불필요한 마침표(`.`)가 찍혀 있지 않은가?
+   - 검증 불가능한 과장 어휘(`supercharge`, `seamless`, `unlock`, `AI-powered`, `Loved by 10,000+`)가 배제되고 구체적 비교 수치(`+12% vs 지난달`)를 사용하는가?
+5. **Type (타이포그래피)**:
+   - 400 및 500(강조 시 최대 600)의 두 가지 굵기만 사용하고 700-900 과도한 볼드를 배제했는가?
+   - 위계가 폰트 굵기가 아닌 크기와 텍스트 색상 단계(primary, secondary, muted)로 형성되었는가?
+   - 모든 라벨과 메뉴가 대문자 자간 확장(`UPPERCASE tracking-widest`) 대신 표준 문장형 대소문자(Sentence case)를 준수하는가?
+6. **Layout (레이아웃)**:
+   - 기계적인 대칭 상자 나열을 피하고, 시선이 머무는 명확한 단일 초점을 중심으로 비대칭 여백이 확보되었는가?
+7. **Details (디테일)**:
+   - 카드 테두리가 불필요하게 겹치지 않고 은은한 헤어라인과 소프트 중립 그림자로 깊이감이 표현되었는가?
+8. **Visuals (비주얼)**:
+   - 도메인과 무관한 추상적 3D 글로브나 보라색 블롭 대신, 실제 제품의 작동을 증명하는 고유한 시각 요소가 배치되었는가?
+9. **Motion (모션)**:
+   - 350ms 이하의 정밀한 스프링 피드백(눌림, 투명도 변화)만 존재하고 불필요한 회전이나 바운스가 억제되었는가?
+
 ---
 
 ## 3. Diagnostic Feedback & Self-Correction Protocol (자가 진단 및 개선 가이드)
@@ -79,3 +113,18 @@ Complete this checklist prior to submitting or committing UI code changes.
 | **"너무 장난감 같아 / 가벼워 보여"** | 1. 도메인 성격에 비해 모서리 곡률(`radii`)이나 그림자가 과장되었는가?<br>2. 포인트 색상이 너무 많은 영역에 남발되었는가? | - 모서리 반경을 줄이고(`radii.json`), 강조색을 핵심 액션과 임계 상태에만 남긴 뒤 나머지는 무채색 표면 대비로 정리한다. |
 | **"글자가 눈에 안 들어와 / 가독성 불량"** | 1. 배경과 텍스트 명도 대비가 부족하거나 줄 길이가 너무 긴가?<br>2. 제목·본문·보조 텍스트의 크기와 굵기 차이가 모호한가? | - `colors.json`의 텍스트-표면 대비를 높이고, 불필요한 대문자 자간 확장(`uppercase tracking-widest`)을 제거하며 본문 줄 길이를 조정한다. |
 | **"너무 어지럽고 복잡해"** | 1. 카드 안에 카드가 중첩되어 테두리 선이 겹쳐 보이는가?<br>2. 한 화면에 너무 많은 글자 크기와 색상이 경쟁하는가? | - 내부 중첩 테두리를 제거하고 배경 톤 차이(`bg-background` vs `bg-surface`)로만 구분하며, 부차적 액션은 보조 메뉴로 정리한다. |
+
+---
+
+## 4. 레거시 바이브코딩 UI 온보딩 프로토콜 (Legacy Vibecoded UI Onboarding)
+외부에서 AI가 작성한 정돈되지 않은 프로토타입이나 레거시 화면을 `.design` 체계로 리팩토링할 때는 다음 3단계를 거칩니다:
+
+1. **Slop Audit (슬롭 인벤토리 감사)**:
+   - 기존 파일에서 하드코딩된 hex 코드, 보라색·인디고 그라디언트, 이모지 배지, 과도한 폰트 굵기, `tracking-widest uppercase`를 전수 목록화합니다.
+2. **Token Extraction & Direction (토큰 승격)**:
+   - 마구잡이로 흩어진 색상과 간격을 `.design/tokens/colors.json`, `spacing.json`, `radii.json`의 시맨틱 토큰으로 통합 정리합니다.
+   - `python scripts/adapter.py --bridge-only`를 실행하여 단일 원천(SSOT) CSS 변수를 생성합니다.
+3. **9-Pass Redline Refactoring (체계적 리팩토링)**:
+   - 9대 레드라인 패스 순서대로 컴포넌트 코드를 시맨틱 토큰 바인딩 구조로 치환합니다.
+   - `python scripts/lint_ui.py`를 실행하여 잔존 에러를 0으로 수렴시킵니다.
+

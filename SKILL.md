@@ -7,7 +7,7 @@ description: Scaffolds a production-grade UI design reference, pattern architect
 
 Scaffolds a `.design/` directory structure within the project root to enforce deterministic design constraints, anti-cliché standards, pattern recipes, and closed-loop visual verification.
 
-Integrates proven design engineering standards from the open-source ecosystem (`shadcn/ui`, `emilkowalski/apple-design`, `MengTo/beautiful-shadows`, `addyosmani/accessibility`, `Superfuture/design-review`, `pbakaus/impeccable`, `plugin87/ux-ui-agent-skills`, `vercel-labs/web-interface-guidelines`, `jakubkrehel/skills`, `wshobson/interaction-design`, `elayadesign/ai-design-skills`). See `NOTICE.md` for license notices.
+Integrates proven design engineering standards from the open-source ecosystem (`shadcn/ui`, `emilkowalski/apple-design`, `MengTo/beautiful-shadows`, `addyosmani/accessibility`, `Superfuture/design-review`, `pbakaus/impeccable`, `plugin87/ux-ui-agent-skills`, `vercel-labs/web-interface-guidelines`, `jakubkrehel/skills`, `wshobson/interaction-design`, `elayadesign/ai-design-skills`, `heydamir/unslop`). See `NOTICE.md` for license notices.
 
 ### Framework Support & Architecture Neutrality
 - **Tier 1 Supported Stacks**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS.
@@ -188,13 +188,16 @@ Gate 0 승인 즉시 Phase 1부터 Phase 4까지 중간 질문 없이 한 호흡
      - 실제 렌더링 명도 대비: 알파 합성 계산 대비율 >= 4.5:1 (일반 텍스트) 및 >= 3.0:1 (대형 텍스트).
      - 가로 오버플로우: 데스크톱/모바일 뷰포트에서 불필요한 가로 스크롤 없음(`scrollWidth <= clientWidth`).
      - **자가 치유(Self-Healing)**: `ERROR` 발생 시 완료 보고를 중단하고, 토큰(`.design/tokens/colors.json`) 또는 패딩/레이아웃 코드를 즉시 교정하여 재캡처(최대 3회)한다.
-3. **UX 휴리스틱 & 시각 자가진단 (Heuristic & Persona Critique)**:
-   - 영수증 검증 통과 후, `templates/root/REVIEW_CHECKLIST.md` 섹션 2의 5대 시각 질문과 UX 휴리스틱(인지 부하, 오류 복구, 사용자 제어) 및 도메인 매핑 페르소나(Alex, Sam, Jordan, Riley, Casey) Red Flag를 스스로 점검한다.
+3. **UX 휴리스틱 & 시각 자가진단 (Heuristic, Persona & unslop 9-Pass Redline)**:
+   - 영수증 검증 통과 후, `templates/root/REVIEW_CHECKLIST.md` 섹션 2의 5대 시각 질문과 UX 휴리스틱(인지 부하, 오류 복구, 사용자 제어) 및 도메인 매핑 페르소나(Alex, Sam, Jordan, Riley, Casey) Red Flag를 점검한다.
+   - **unslop 9-Pass Redline & Quiet Chrome 체계**: 크롬(배경, 보더, 버튼)을 정숙하게(`Quiet Chrome`) 가라앉히고 시각적 풍요로움을 단 1개의 핵심 콘텐츠(`One Bright Element`)에 집중시켰는지 확인하며, 9대 순서(Spacing -> Color -> Icons -> Copy -> Type -> Layout -> Details -> Visuals -> Motion)로 잔존 AI 슬롭을 점검한다.
 4. **진단 기반 피드백 반영 원칙 (Diagnose Before Prescribing)**:
    - 사용자가 "AI스럽다", "어색하다" 등의 피드백을 주면 다이얼 숫자를 바꾸거나 비대칭·장식 요소를 바로 추가하지 않는다.
    - 먼저 화면에서 어색함의 원인(평평한 위계, 반복된 카드·배지, 무의미한 강조색, 균일한 간격 등)을 구체적으로 진단하고 가장 적은 수정으로 해결한다.
    - **스타일 조정 (색상, 간격, 폰트)**: `.design/tokens/*.json`을 수정한 뒤 CSS 브리지를 재생성(`python scripts/adapter.py --bridge-only`)한다.
    - **구조/위계 조정 (불필요한 카드/배지 제거, 영역 비율 조정, DOM 변경)**: 프레임워크 컴포넌트 코드를 직접 수정한다.
+5. **레거시 바이브코딩 UI 온보딩 (Legacy Vibecoded UI Onboarding)**:
+   - 외부에서 임의 생성된 지저분한 UI를 리팩토링할 때는 3단계(Slop Audit -> Token Extraction -> 9-Pass Redline Refactoring) 프로토콜을 수행하여 `.design` 토큰 시스템에 편입한다.
 
 ---
 
