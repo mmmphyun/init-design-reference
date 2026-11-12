@@ -193,6 +193,7 @@ Agents strictly adhere to the 5-Gate Golden Boundary:
   - **Leon Linz** ([leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT) - 3-Dial Taste framework
   - **plugin87** ([plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT) - Rendered DOM target size/contrast measurement & audit receipt architecture
   - **Vercel** ([vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), MIT) - Web interface guidelines & UX anti-pattern contracts
+  - **Damir Sokolovsky** ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0) - Quiet Chrome & 9-Pass Redline review architecture
   - **Addy Osmani** - Accessibility & semantic web contracts
 
 See [NOTICE.md](NOTICE.md) for full license texts and attributions.

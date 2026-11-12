@@ -193,6 +193,7 @@ python "scripts/adapter.py" --preset apple-fluid
   - **Leon Linz** ([leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT) - 3대 Taste 다이얼 체계
   - **plugin87** ([plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT) - 렌더링 DOM 타겟 크기/대비 실측 및 감사 영수증 아키텍처
   - **Vercel** ([vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), MIT) - 웹 인터페이스 및 UX 안티패턴 규약
+  - **Damir Sokolovsky** ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0) - Quiet Chrome & 9-Pass 레드라인 검토 체계
   - **Addy Osmani** - 접근성 및 시맨틱 웹 표준 규약
 
 각 저작물의 원본 라이선스 전문 및 고지 사항은 [NOTICE.md](NOTICE.md)에서 확인하실 수 있습니다.
