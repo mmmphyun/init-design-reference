@@ -84,6 +84,14 @@ def get_rule_suggestion(rule_id: str) -> str:
         return "Replace single-sided border with full uniform border or solid surface contrast (elayadesign guideline)"
     if rule_id == "banned-background-gradient":
         return "Use solid background surface (bg-surface / bg-background) instead of background gradient (elayadesign guideline)"
+    if rule_id == "cliche-gradient-text":
+        return "Replace gradient text with solid semantic text token (text-primary / text-foreground) (unslop guideline)"
+    if rule_id == "cliche-colored-glow":
+        return "Use quiet neutral shadow tokens from shadows.json instead of colored neon glows (unslop guideline)"
+    if rule_id == "cliche-emoji-icon":
+        return "Replace emoji with uniform line icons (e.g. Lucide 16-18px) or text label (unslop guideline)"
+    if rule_id == "cliche-hype-copy":
+        return "Replace marketing buzzwords (supercharge, seamless, AI-powered) with concrete capability (unslop guideline)"
     return ""
 
 # Supported file extensions for frontend source code
@@ -213,6 +221,38 @@ RULES: List[Rule] = [
         severity="WARN",
         message="Raw Tailwind color palette detected. Use semantic tokens (e.g. bg-surface, text-foreground, bg-background) from .design/tokens/colors.json.",
         pattern=re.compile(r"\b(?:bg|text|border|ring)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)\b")
+    ),
+
+    # 12. AI Cliche Gradient Text (unslop rule)
+    Rule(
+        rule_id="cliche-gradient-text",
+        severity="WARN",
+        message="Gradient text detected (bg-clip-text text-transparent). Use solid semantic text tokens (e.g. text-primary) to maintain readability (unslop rule).",
+        pattern=re.compile(r"\b(?:bg-clip-text\s+text-transparent|text-transparent\s+bg-clip-text)\b")
+    ),
+
+    # 13. Meaningless Colored Neon Glow / Shadow (unslop rule)
+    Rule(
+        rule_id="cliche-colored-glow",
+        severity="WARN",
+        message="Colored neon glow or shadow detected. Use quiet neutral elevation tokens from .design/tokens/shadows.json (unslop rule).",
+        pattern=re.compile(r"\b(?:shadow|drop-shadow)-(?:indigo|purple|violet|pink|fuchsia|cyan|sky|blue|emerald)-[0-9]{2,3}(?:/[0-9]{2})?\b|\b(?:shadow|drop-shadow)-\[\s*0(?:px)?[_\s]+0(?:px)?[_\s]+[0-9]+px(?:[_\s]+[0-9]+px)?[_\s]+(?:rgba?\([^)]+\)|#[0-9a-fA-F]+|[a-zA-Z]+)\s*\]")
+    ),
+
+    # 14. Standalone Emoji Used as Icon / Decorator (unslop rule)
+    Rule(
+        rule_id="cliche-emoji-icon",
+        severity="WARN",
+        message="Standalone emoji used as icon or decorative badge detected. Replace with uniform SVG line icons (e.g. Lucide 16-18px) and sentence-case text (unslop rule).",
+        pattern=re.compile(r">\s*(?:[\U0001F300-\U0001F9FF]|[\U00002700-\U000027BF]|[\U00002600-\U000026FF])\s*<")
+    ),
+
+    # 15. Hype / Buzzword Copy Cliché (unslop rule)
+    Rule(
+        rule_id="cliche-hype-copy",
+        severity="WARN",
+        message="Vague AI marketing buzzword detected in UI text ('supercharge', 'seamlessly', 'AI-powered', etc.). Use plain, verifiable, domain-specific language (unslop rule).",
+        pattern=re.compile(r">\s*[^<]*?\b(?:supercharge|seamlessly|unlock\s+the\s+power|game-changing|revolutionize|AI-powered|ai-driven)\b[^<]*?<", re.I)
     )
 ]
 
