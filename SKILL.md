@@ -24,22 +24,24 @@ Establishes a project-specific design direction through visual reference deconst
 
 ## 4-Stage Execution Pipeline
 
-### Stage 0: Dual-Track Intake & Adaptive Grill (Existing Assets First)
+### Stage 0: Reference-First Intake & Adaptive Grill (Existing Assets First)
 1. **Inspect Existing Project First**:
    - Read `package.json`, `tailwind.config.*`, global CSS, and representative screens.
    - In workspace monorepos (`apps/*`) or multi-CSS setups, clarify the target app (`--app`) and CSS entrypoint (`--css`).
    - If existing brand colors, fonts, or CSS custom properties exist, extract and preserve them as the baseline rather than overwriting them.
-2. **Choose Intake Track (Visual Reference Preferred, Natural Language Fallback)**:
+2. **Mandatory Turn 1 Intake (Always Ask for Visual References First — Never Hard-Block)**:
+   - Unless the user already attached 1-3 visual references in their opening prompt, **always start Turn 1** by asking for two things (never open with an A/B/C quiz):
+     1. **Service Goal, Desired Feel & Existing Assets**: Core purpose, visual impression or strict dislikes, and real assets on hand (photos, icons, 3D models, brand colors/fonts).
+     2. **1-3 Production Visual References (Recommended)**: Live site screenshots, URLs, or product names for layout/type/whitespace grammar (identical photos or matching domain media are not required). Always offer two frictionless exits:
+        - `"None — search and suggest references via connected tool (e.g., lazyweb)"`
+        - `"None — proceed with natural-language 8-dimension gap-fill only"`
+3. **Follow-Up Track (Based on Turn 1 Response)**:
    - **Track 1 — Visual Reference Provided or MCP-Fetched (Preferred)**:
-     - When the user supplies 1-3 production screenshots/URLs (or a connected Visual Reference MCP such as `lazyweb` fetches domain screens), inspect them directly.
-     - **Deconstruct, Never Clone**: Extract abstract visual grammar only — surface luminance steps, whitespace ratio, vertical pacing, typographic scale, boundary method, notation/microcopy tone, interaction pattern, and **Asset Gap** (separate CSS/typography-achievable grammar from photography/3D/icon assets the project lacks). Never copy brand text, logos, or layout 1:1.
-     - Ask at most 1-2 targeted gap-fill turns for unresolved domain task, asset fallback, or anti-goals.
-   - **Track 2 — Natural Language Only (Open Intent First -> Adaptive Gap-Fill, Max 2-3 Turns)**:
-     - **Turn 1 (Open Vision Seed — Never Start with an A/B/C Menu)**: Invite freeform user intent first (all optional; `"none"` is valid):
-       1. Real sites, publications, products, or screenshots already in mind.
-       2. Desired atmosphere, density, focal detail, or strict dislikes/exclusions.
-       3. Available assets (photos, icons, 3D models, brand colors/fonts).
-     - **Internal 8-Dimension Coverage Matrix**: Map Turn 1 + existing code against all 8 dimensions needed to substitute for a visual reference:
+     - Inspect 1-3 real production references directly.
+     - **Deconstruct, Never Clone**: Extract abstract visual grammar only — surface luminance steps, whitespace ratio, vertical pacing, typographic scale, boundary method, notation/microcopy tone, interaction pattern, and **Asset Gap** (separate CSS/typography-achievable grammar from external photography/3D/icon assets the project lacks; decide explicitly whether image slots will use user/CC0 photos or be substituted with domain-specific diagrams, 3D geometry, or typography). Never copy brand text, logos, or layout 1:1.
+     - Ask at most 1-2 targeted gap-fill turns for unresolved domain task, asset substitution, or anti-goals.
+   - **Track 2 — Natural Language Fallback (8-Dimension Coverage Matrix + Propose-and-Refine, Max 2-3 Turns)**:
+     - Map Turn 1 + existing code against all 8 dimensions needed to substitute for a visual reference:
        1. Context & 3-second task
        2. Aesthetic lineage & notation/microcopy tone
        3. Composition shell & vertical pacing/whitespace
@@ -48,8 +50,8 @@ Establishes a project-specific design direction through visual reference deconst
        6. Focal visual substance & concrete craft details (not just a label)
        7. Interaction & progressive disclosure
        8. Asset strategy & 3 domain anti-goals
-     - **Turn 2-3 (Gap-Fill + Propose-and-Refine)**: Skip already-decided dimensions. If Turn 1 was empty or used abstract adjectives ("modern", "clean"), translate into 2-3 real-world medium/service anchors. Ask concrete observable questions **only** for the 2-3 most consequential missing dimensions, and bundle concrete domain-specific proposals for the remaining secondary dimensions so the user only confirms or adjusts.
-3. **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
+     - Skip already-decided dimensions. If Turn 1 was empty or used abstract adjectives ("modern", "clean"), translate into 2-3 real-world medium/service anchors. Ask concrete observable questions **only** for the 2-3 most consequential missing dimensions, and bundle concrete domain-specific proposals for the remaining secondary dimensions so the user only confirms or adjusts.
+4. **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
 
 ### Stage 0.5: Pure Style Tiles Calibration & Approval Gate (Anti-Anchoring)
 1. Create `.design/style-tiles/tiles.html` (self-contained, `<= 180 lines`) rendering **2-3 contrasting pure style tiles** — **NOT throwaway mini landing pages**. Each tile presents:
