@@ -138,14 +138,15 @@ python scripts/capture_ui.py
 
 ---
 
-## 6. Optional Companion MCPs
+## 6. Optional Companion Skills & MCPs
 
-Asset generation and 3D tooling stay outside `init-design-reference` core. Connect the MCPs your host supports when needed:
+Reference search, modern web API guides, and 3D or icon tooling stay outside `init-design-reference` core. Connect only the companion skills or MCPs your workflow needs:
 
-* **Visual Reference Search**: `lazyweb` MCP or live screenshots to extract layout, spacing, and typography grammar in Stage 0 Track 1.
-* **3D Assets & Blender**: `ahujasid/mcp-for-blender` for Poly Haven CC0, Sketchfab, and Poly Pizza search plus Blender export to compressed `.glb` logged in `.design/ASSETS.md`.
-* **Open-Source Vector Icons**: `better-auth/better-icons` or Iconify MCP.
-* **Motion & Media**: `LottieFiles MCP` for `.dotLottie` assets, optionally paired with `GSAP`, `Lenis`, or `Motion`.
+* **Visual Reference Search**: Connect [Lazyweb](https://www.lazyweb.com) via [LazywebHQ/lazyweb-skill](https://github.com/LazywebHQ/lazyweb-skill) or attach live screenshots to extract layout, spacing, and typography grammar in Stage 0 Track 1.
+* **Modern Web Platform APIs**: Pair with [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) during Stage 1 to apply modern native browser APIs such as `<dialog>`, Popover API, Container Queries, scroll-driven animations, and Baseline fallbacks without adding framework weight.
+* **3D Assets & Blender**: Use [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) to search Poly Haven CC0, Sketchfab, and Poly Pizza, then export web-compressed `.glb` assets logged in `.design/ASSETS.md`.
+* **Open-Source Vector Icons**: Use [better-auth/better-icons](https://github.com/better-auth/better-icons) or an [Iconify](https://iconify.design) MCP server.
+* **Motion & Media**: Pair with [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) and LottieFiles Creator MCP, or use `GSAP`, `Lenis`, or `Motion`.
 
 ---
 

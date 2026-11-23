@@ -144,14 +144,15 @@ python scripts/capture_ui.py
 
 ---
 
-## 6. 선택적 호환 MCP 조합
+## 6. 선택적으로 함께 쓰기 좋은 호환 도구와 MCP
 
-레퍼런스 검색이나 3D·아이콘 에셋 도구는 `init-design-reference` 코어에 직접 묶지 않았습니다. 작업 성격에 맞는 MCP가 있으면 에이전트 설정에 따로 연결해 사용합니다.
+레퍼런스 검색이나 모던 웹 API 가이드, 3D·아이콘 에셋 도구는 `init-design-reference` 코어에 직접 묶지 않았습니다. 작업 성격에 맞는 스킬이나 MCP가 있으면 에이전트 설정에 따로 연결해 사용합니다.
 
-* **시각 레퍼런스 검색**: `lazyweb` MCP를 연결하거나 실제 운영 중인 서비스 스크린샷을 첨부해 Stage 0에서 여백·색조·서체 문법만 추출합니다.
-* **3D 에셋 및 Blender 작업**: `ahujasid/mcp-for-blender`로 Poly Haven CC0, Sketchfab, Poly Pizza 모델을 검색해 웹 배포용 경량 `.glb`로 내보낸 뒤 `.design/ASSETS.md`에 출처와 라이선스를 기록합니다.
-* **오픈소스 SVG 아이콘**: `better-auth/better-icons` 또는 Iconify MCP로 20만 개 이상 아이콘을 검색합니다.
-* **모션 및 미디어**: `LottieFiles MCP`로 `.dotLottie` 에셋을 가져오거나 필요 시 `GSAP`·`Lenis`·`Motion` 같은 모션 라이브러리를 병행합니다.
+* **시각 레퍼런스 검색**: [Lazyweb](https://www.lazyweb.com) 또는 [LazywebHQ/lazyweb-skill](https://github.com/LazywebHQ/lazyweb-skill)을 연결하거나 실제 운영 중인 서비스 스크린샷을 첨부해 Stage 0에서 여백·색조·서체 문법만 추출합니다.
+* **모던 웹 플랫폼 API 가이드**: Google Chrome 팀의 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)를 함께 사용하면 Stage 1 구현 시 `<dialog>`, Popover API, Container Queries, 스크롤 연동 애니메이션 같은 최신 브라우저 표준 API와 Baseline 폴백을 정확하게 적용할 수 있습니다.
+* **3D 에셋 및 Blender 작업**: [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)로 Poly Haven CC0, Sketchfab, Poly Pizza 모델을 검색해 웹 배포용 경량 `.glb`로 내보낸 뒤 `.design/ASSETS.md`에 출처와 라이선스를 기록합니다.
+* **오픈소스 SVG 아이콘**: [better-auth/better-icons](https://github.com/better-auth/better-icons) 또는 [Iconify](https://iconify.design) 기반 MCP로 20만 개 이상 아이콘을 검색합니다.
+* **모션 및 미디어**: [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)과 LottieFiles Creator MCP로 모션 규칙과 `.dotLottie` 에셋을 가져오거나 필요 시 `GSAP`·`Lenis`·`Motion` 같은 모션 라이브러리를 병행합니다.
 
 ---
 

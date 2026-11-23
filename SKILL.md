@@ -82,16 +82,17 @@ Establishes a project-specific design direction through visual reference deconst
    - Restrict spatial motion to `transform`, `opacity`, `filter` (`<= 350ms`) and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
    - Prefer connected external asset capabilities (below) over hand-drawn code SVGs for complex icons, 3D scenes, or photographic visuals.
 
-## Optional External Capabilities (MCP Loose Binding)
+## Optional External Capabilities (MCP & Skill Loose Binding)
 
-Never assume a specific MCP is installed; use host-connected tools when available and fall back cleanly otherwise:
+Never assume a specific MCP or companion skill is installed; use host-connected tools when available and fall back cleanly otherwise:
 
 | Capability | Artifact & Attribution Contract | Compatible Examples | Fallback When Unconnected |
 | :--- | :--- | :--- | :--- |
 | **Visual References** | Abstract visual grammar in `.design/BRIEF.md` (never clone) | `lazyweb` MCP, user screenshots/URLs | Stage 0 Track 2 (Open Intent + 8-Dimension Gap-Fill) |
+| **Modern Web APIs** | Native HTML/CSS/DOM standards + Baseline fallbacks | `modern-web-guidance` skill | Standard semantic HTML/CSS (`<dialog>`, `prefers-reduced-motion`) |
 | **Vector Icons** | `public/assets/icons/` or clean SVG | `better-icons`, `iconify-mcp` | Installed icon package (`lucide`) or minimal geometric SVG |
 | **3D / PBR Assets** | `public/assets/models/*.glb` (web-compressed) + `.design/ASSETS.md` source/license | `mcp-for-blender` (Poly Haven, Sketchfab, Poly Pizza) | 2D photos, typography, or layered UI (no hand-coded SVG 3D) |
-| **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles MCP`, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
+| **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles` skill/MCP, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
 
 ### Stage 2: Objective Verification, Craft Depth Review & Feedback Loop
 1. **Objective Static Lint (Max 3 Self-Heal Passes)**:
