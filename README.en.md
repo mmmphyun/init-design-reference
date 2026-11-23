@@ -98,6 +98,16 @@ python scripts/capture_ui.py
 
 ---
 
+## 5. Optional Companion MCPs
+
+External asset tools stay decoupled from `init-design-reference` core and are composed via host MCP configuration:
+
+- **3D Assets & Blender Authoring**: `ahujasid/mcp-for-blender` (Poly Haven CC0, Sketchfab, Poly Pizza). Export web-compressed `.glb` models and log source/license in `.design/ASSETS.md`.
+- **Open-Source Vector Icons**: `better-auth/better-icons` or Iconify MCP (200k+ open-source SVGs).
+- **Motion & Media**: `LottieFiles MCP` (`.dotLottie` assets), paired optionally with `GSAP`, `Lenis`, or `Motion`.
+
+---
+
 ## License & Credits
 
 - Distributed under the [MIT License](LICENSE).

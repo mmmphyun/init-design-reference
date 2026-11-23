@@ -38,7 +38,7 @@ Establishes a project-specific design direction through structured grilling and 
    - **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
 
 ### Stage 0.5: Style Tiles Calibration & Approval Gate
-1. Create `.design/style-tiles/tiles.html` (self-contained, <= 150 lines) rendering **2-3 clearly contrasting options** derived from Stage 0 (showing actual surface polarity, typography hierarchy, boundary style, primary CTA, and one domain-relevant specimen block).
+1. Create `.design/style-tiles/tiles.html` (self-contained, <= 150 lines) rendering **2-3 contrasting options** derived from Stage 0. Vary **spatial composition and card placement** (not just colors or radii) alongside polarity, typography hierarchy, boundary style, primary CTA, and a domain specimen block.
 2. Capture the tiles without needing a dev server:
    ```powershell
    python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-only --skip-audit --allow-missing
@@ -50,7 +50,7 @@ Establishes a project-specific design direction through structured grilling and 
    ```powershell
    python scripts/adapter.py [--app <dir>] [--css <path>]
    ```
-2. Complete `.design/BRIEF.md` across all 7 required sections (zero `[TBD]` placeholders; include a >= 5-line ASCII wireframe in Section 3) and inject chosen tile colors, fonts, spacing, radii, and shadows into `.design/tokens/*.json`.
+2. Complete `.design/BRIEF.md` across all 7 required sections (zero `[TBD]` placeholders; include a >= 5-line ASCII wireframe in Section 3) and inject chosen tile colors, **web font CDN imports** (unless offline constraints prohibit external CDNs), spacing, radii, and shadows into `.design/tokens/*.json`.
 3. Regenerate bridges and run the specification hard-guard:
    ```powershell
    python scripts/adapter.py --bridge-only
@@ -58,8 +58,19 @@ Establishes a project-specific design direction through structured grilling and 
    ```
 4. Ensure `@import "<rel>/.design/tokens/theme.css";` (Tailwind v4) or `tokens.css` sits at **Line 1** of the global CSS entrypoint.
 5. Implement layout composition and semantic token styling (`bg-background`, `bg-surface`, `text-foreground`, `text-text-secondary`, `text-muted`, `bg-primary`, `border-border-default`) together directly from `BRIEF.md`:
-   - Enforce semantic HTML landmarks, ARIA contracts, and 4-state coverage (`Loading`, `Empty`, `Error`, `Populated`) on async data views.
+   - Enforce semantic HTML landmarks and ARIA contracts; apply 4-state coverage (`Loading`, `Empty`, `Error`, `Populated`) **only** to async remote data views (never emit hidden 4-state DOM for static local views).
    - Restrict spatial motion to `transform`, `opacity`, `filter` (<= 350ms) and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
+   - Prefer connected external asset capabilities (below) over hand-drawn code SVGs for complex icons, 3D scenes, or botanical/photographic visuals.
+
+## Optional External Capabilities (MCP Loose Binding)
+
+Never assume a specific MCP is installed; use host-connected tools when available and fall back cleanly otherwise:
+
+| Capability | Artifact & Attribution Contract | Compatible Examples | Fallback When Unconnected |
+| :--- | :--- | :--- | :--- |
+| **Vector Icons** | `public/assets/icons/` or clean SVG | `better-icons`, `iconify-mcp` | Installed icon package (`lucide`) or minimal geometric SVG |
+| **3D / PBR Assets** | `public/assets/models/*.glb` (web-compressed) + `.design/ASSETS.md` source/license | `mcp-for-blender` (Poly Haven, Sketchfab, Poly Pizza) | 2D photos, typography, or layered UI (no hand-coded SVG 3D) |
+| **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles MCP`, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
 
 ### Stage 2: Objective Verification & Brief Alignment
 1. **Objective Static Lint (Max 3 Self-Heal Passes)**:

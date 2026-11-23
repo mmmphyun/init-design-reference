@@ -98,6 +98,16 @@ python scripts/capture_ui.py
 
 ---
 
+## 5. 선택적 호환 MCP 조합 (`Optional Companion MCPs`)
+
+`init-design-reference` 코어에 외부 에셋 도구를 직접 통합하지 않으며, 호스트 에이전트에 연결된 아래 MCP를 독립 조합해 사용합니다:
+
+- **3D 에셋·Blender 제작**: `ahujasid/mcp-for-blender` (Poly Haven CC0, Sketchfab, Poly Pizza 검색 및 Blender 제어). 웹용 경량 `.glb` 변환 후 `.design/ASSETS.md`에 출처·라이선스를 기록합니다.
+- **오픈소스 SVG 아이콘**: `better-auth/better-icons` 또는 Iconify MCP (20만+ 오픈소스 SVG).
+- **모션·미디어**: `LottieFiles MCP` (`.dotLottie` 에셋), 필요 시 `GSAP`·`Lenis`·`Motion` 독립 병행.
+
+---
+
 ## 라이선스 및 크레딧
 
 - 본 프로젝트는 [MIT License](LICENSE)로 배포됩니다.

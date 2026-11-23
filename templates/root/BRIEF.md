@@ -36,6 +36,7 @@
 ## 6. Signature Focal Element
 - **Single Dominant Element (>= 50% Visual Weight)**: [TBD]
 - **Supporting Chrome Behavior**: [TBD]
+- **Asset Strategy & Source (poly-haven-glb / blender-custom / iconify-svg / user-media / pure-typography)**: [TBD]
 
 ## 7. Project-Specific Anti-Goals
 1. [TBD]
