@@ -10,20 +10,20 @@ Without a visual reference, AI coding agents (Google Antigravity, Claude Code, C
 
 v1 bundled 5 dark-biased presets, 3 numeric dials, 45KB of copied component recipes, and 17 taste-policing warnings. Conflicting rules caused agents to converge on one defensive look. v2 removes those presets and style-opinion checks, keeping a focused 4-stage flow:
 
-1. **Stage 0 (Structured Grill)**: Inspect existing `package.json`, global CSS, and tokens first. Ask concrete visual choices (not abstract adjectives) for unresolved decisions across at most 3-4 turns.
-2. **Stage 0.5 (Style Tile Comparison)**: Before writing app UI code, build 2-3 options with contrasting layouts and polarity in `.design/style-tiles/tiles.html`. Capture them via `capture_ui.py --html` and proceed only after the user picks one.
-3. **Stage 1 (`.design/BRIEF.md` + Build)**: Write the agreed layout, ASCII wireframe, and anti-goals into the 7 sections of `.design/BRIEF.md`, and inject chosen colors and fonts into `.design/tokens/*.json`. Run `adapter.py --verify-spec` to ensure zero `[TBD]` placeholders remain, then build layout and tokens together.
-4. **Stage 2 (Lint & Render Audit)**: Pass `lint_ui.py` (7 objective errors) and `capture_ui.py` (1440px/375px screenshots, touch target size, rendered contrast, horizontal overflow), then review screenshots against `.design/BRIEF.md`.
+1. **Stage 0 (Dual-Track Intake)**: Inspect existing `package.json`, global CSS, and tokens first. If the user supplies screenshots, URLs, or a visual reference MCP, extract abstract visual grammar and asset gaps; otherwise collect open design intent first and resolve missing visual dimensions across 2-3 adaptive turns.
+2. **Stage 0.5 (Pure Style Tile Comparison)**: Build 2-3 pure style tiles (surface swatches, real-scale typography and notation samples, component specimens, and an abstract proportional schematic — never throwaway mini landing pages) in `.design/style-tiles/tiles.html`. Capture them via `capture_ui.py --html` and proceed only after the user picks one.
+3. **Stage 1 (`.design/BRIEF.md` + Craft Escalation Build)**: Lock visual grammar, ASCII wireframe, anti-goals, and 3 concrete Stage 1 craft details (`Craft Escalation Spec`) inside `.design/BRIEF.md`, and inject chosen colors and web fonts into `.design/tokens/*.json`. Run `adapter.py --verify-spec` to ensure zero `[TBD]` placeholders remain, then build without copy-pasting tile HTML/SVGs.
+4. **Stage 2 (Lint, Render Audit & Craft Review)**: Pass `lint_ui.py` (7 objective errors) and `capture_ui.py` (1440px/375px screenshots, touch target size, rendered contrast, horizontal overflow), then review captures against the 6-item `REVIEW_CHECKLIST.md`.
 
 ---
 
 ## 2. How It Works
 
 ### 1) Typical Agent Flow
-1. The user describes the page or app in 1-2 lines.
-2. The agent asks 3-4 short rounds covering placement, brightness, type, and focal element, then shows 2-3 style tiles.
-3. After the user picks a direction, the agent locks `.design/BRIEF.md` and `.design/tokens/*.json` and writes the UI.
-4. The agent fixes any issues caught by `lint_ui.py` and `capture_ui.py` before delivering the final view.
+1. The user describes the page or app, optionally attaching reference screenshots or URLs.
+2. The agent deconstructs supplied references (or gathers open intent and fills missing dimensions in 2-3 turns), then renders 2-3 pure style tiles.
+3. After the user picks a direction, the agent locks `.design/BRIEF.md` and `.design/tokens/*.json` and builds the full UI cleanly without recycling tile snippets.
+4. The agent resolves issues flagged by `lint_ui.py`, `capture_ui.py`, and the 6-point checklist before delivering the final view.
 
 ### 2) Supported Frameworks & Style Engines
 - **Frameworks**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS (Vite is handled as a bundler)
@@ -134,6 +134,7 @@ python scripts/capture_ui.py
 
 Asset generation and 3D tooling stay outside `init-design-reference` core. Connect the MCPs you need in your agent host configuration:
 
+- **Visual Reference Search**: `lazyweb` MCP or live production screenshots (used in Track 1 to extract abstract color, spacing, type, and density grammar).
 - **3D Assets & Blender**: `ahujasid/mcp-for-blender` (Poly Haven CC0, Sketchfab, Poly Pizza search plus Blender control). Export web-compressed `.glb` models and log source/license in `.design/ASSETS.md`.
 - **Open-Source Vector Icons**: `better-auth/better-icons` or Iconify MCP (200k+ vector icons).
 - **Motion & Media**: `LottieFiles MCP` (`.dotLottie` assets), paired optionally with `GSAP`, `Lenis`, or `Motion`.

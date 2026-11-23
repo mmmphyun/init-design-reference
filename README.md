@@ -10,20 +10,20 @@
 
 v1에서는 어두운 테마 프리셋 5종, 3-Dial 수치, 45KB 분량의 고정 컴포넌트 코드, 17가지 취향 경고를 한꺼번에 넣었습니다. 규칙끼리 부딪히면서 결과물이 오히려 한 가지 모양으로 쏠리는 문제가 생겼습니다. v2는 불필요한 프리셋과 취향 규칙을 모두 덜어내고 4단계 흐름만 남겼습니다.
 
-1. **Stage 0 (질문으로 방향 잡기)**: 기존 프로젝트의 `package.json`, 전역 CSS, 토큰을 먼저 읽습니다. 정해지지 않은 부분만 추상적인 표현 대신 고를 수 있는 화면 선택지로 최대 3-4턴 물어봅니다.
-2. **Stage 0.5 (스타일 타일 비교)**: 본 코드를 짜기 전에 `.design/style-tiles/tiles.html`에 구도와 분위기가 다른 시안 2-3개를 만듭니다. `capture_ui.py --html`로 캡처한 이미지를 사용자가 보고 고른 뒤에야 다음 단계로 넘어갑니다.
-3. **Stage 1 (`BRIEF.md` 저장 및 구현)**: 합의한 방향과 ASCII 와이어프레임을 `.design/BRIEF.md` 7개 항목에 적고 고른 색상과 폰트를 `.design/tokens/*.json`에 넣습니다. `adapter.py --verify-spec`으로 빈칸(`[TBD]`)이 남지 않았는지 검사한 뒤 레이아웃과 스타일을 함께 구현합니다.
-4. **Stage 2 (접근성 린트 및 캡처 확인)**: `lint_ui.py`(오류 7종)와 `capture_ui.py`(1440px/375px 캡처, 터치 크기, 명도 대비, 가로 스크롤)를 통과한 뒤 `BRIEF.md`와 달라진 부분이 없는지 맞춰 봅니다.
+1. **Stage 0 (듀얼 트랙 방향 수집)**: 기존 `package.json`, 전역 CSS, 토큰을 먼저 읽습니다. 사용자가 스크린샷·URL이나 시각 레퍼런스 MCP를 주면 색·여백·서체·밀도 문법과 부족한 에셋 차이를 뽑고, 자연어 요청만 있을 때는 첫 턴에 자유 의도를 먼저 받아 8개 시각 차원 중 빈 부분만 2-3턴에 걸쳐 좁힙니다.
+2. **Stage 0.5 (순수 스타일 타일 비교)**: 본 구현 시안을 그대로 베끼지 못하도록 미니 페이지 대신 스와치·실축 서체·컴포넌트 표본과 추상 구도 다이어그램만 `.design/style-tiles/tiles.html`에 담아 비교합니다. `capture_ui.py --html`로 캡처한 이미지를 사용자가 고른 뒤에야 다음 단계로 넘어갑니다.
+3. **Stage 1 (`BRIEF.md` 확정 및 구현)**: 합의한 시각 문법, ASCII 와이어프레임, 시안 대비 보강할 디테일 3종(`Craft Escalation Spec`)을 `.design/BRIEF.md`에 적고 고른 색상과 웹폰트를 `.design/tokens/*.json`에 넣습니다. `adapter.py --verify-spec`으로 빈칸(`[TBD]`)이 없는지 검사한 뒤 시안 코드를 복사하지 않고 본 화면을 구현합니다.
+4. **Stage 2 (접근성 린트 및 크래프트 검수)**: `lint_ui.py`(오류 7종)와 `capture_ui.py`(1440px/375px 캡처, 터치 크기, 명도 대비, 가로 스크롤)를 통과한 뒤 `REVIEW_CHECKLIST.md` 6문항으로 `BRIEF.md` 일치 여부와 디테일 밀도를 점검합니다.
 
 ---
 
 ## 2. 실제 동작 방식
 
 ### 1) 에이전트 작업 흐름
-1. 사용자가 원하는 화면을 1-2줄로 요청합니다.
-2. 에이전트가 3-4턴 동안 화면 배치와 밝기, 서체, 핵심 요소를 묻고 스타일 타일 시안 2-3개를 만들어 보여줍니다.
-3. 사용자가 시안을 고르면 에이전트가 `.design/BRIEF.md`와 토큰을 확정하고 코드를 작성합니다.
-4. `lint_ui.py`와 `capture_ui.py`에서 걸린 문제를 바로 고쳐 최종 화면을 내놓습니다.
+1. 사용자가 원하는 화면을 설명하거나 참고 스크린샷·사이트를 함께 전달합니다.
+2. 에이전트가 레퍼런스에서 시각 문법을 뽑거나, 자연어 의도를 먼저 받아 빠진 기준만 2-3턴 보완 질문으로 채운 뒤 순수 스타일 타일 2-3종을 보여줍니다.
+3. 사용자가 시안을 고르면 에이전트가 `.design/BRIEF.md`와 토큰을 확정하고, 타일 코드를 재활용하지 않고 본 UI를 구현합니다.
+4. `lint_ui.py`와 `capture_ui.py`, 6문항 검수 체크리스트에서 걸린 문제를 고쳐 최종 화면을 내놓습니다.
 
 ### 2) 지원 프레임워크 및 스타일 엔진
 - **프레임워크**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS (Vite는 번들러로 구분)
@@ -134,6 +134,7 @@ python scripts/capture_ui.py
 
 에셋 생성이나 3D 도구는 `init-design-reference` 안에 넣지 않았습니다. 필요하면 에이전트 설정에 아래 MCP를 따로 붙여 함께 씁니다.
 
+- **시각 레퍼런스 검색**: `lazyweb` MCP 또는 실제 서비스 스크린샷(Track 1에서 색·여백·서체·밀도 문법만 추상 추출).
 - **3D 에셋 및 Blender 작업**: `ahujasid/mcp-for-blender` (Poly Haven CC0, Sketchfab, Poly Pizza 검색 및 Blender 제어). 웹 배포용 경량 `.glb`로 내보낸 뒤 `.design/ASSETS.md`에 출처와 라이선스를 적습니다.
 - **오픈소스 SVG 아이콘**: `better-auth/better-icons` 또는 Iconify MCP (20만 개 이상 아이콘 검색).
 - **모션 및 미디어**: `LottieFiles MCP` (`.dotLottie` 파일), 필요 시 `GSAP`·`Lenis`·`Motion` 병행.
