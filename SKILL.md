@@ -1,11 +1,11 @@
 ---
 name: init-design-reference
-description: Captures project-specific visual intent via structured grilling and lightweight HTML style tiles, saves a unified .design/BRIEF.md and token architecture, and verifies objective accessibility and visual alignment.
+description: Captures project-specific visual intent via visual reference deconstruction or open-intent structured grilling and pure HTML style tiles, saves a unified .design/BRIEF.md and token architecture, and verifies objective accessibility and craft alignment.
 ---
 
 # Brief-First UI Design Reference Framework (v2)
 
-Establishes a project-specific design direction through structured grilling and visual style-tile calibration before writing application code, persists that direction in `.design/BRIEF.md` and `.design/tokens/*.json`, and verifies objective quality with deterministic linting and headless capture.
+Establishes a project-specific design direction through visual reference deconstruction (or open-intent natural language intake) and pure HTML style-tile calibration before writing application code, persists that grammar in `.design/BRIEF.md` and `.design/tokens/*.json`, and verifies objective quality and craft depth with deterministic linting and headless capture.
 
 - **Supported Stacks**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS (Tailwind v4 `theme.css`, Tailwind v3 `tailwind.preset.js`, or `:root` `tokens.css`). Vite is treated as a build tool, not a framework.
 - **Zero Static Taste Presets**: Never impose fixed dark/B2B palettes, typography stacks, or copied component templates across domains.
@@ -14,8 +14,8 @@ Establishes a project-specific design direction through structured grilling and 
 
 ```text
 .design/
-  BRIEF.md              # Single source of truth for agreed composition, lineage, and anti-goals
-  style-tiles/          # Gate 0.5 HTML style tile proposals & desktop captures (.png gitignored)
+  BRIEF.md              # Single source of truth for agreed visual grammar, craft spec, and anti-goals
+  style-tiles/          # Stage 0.5 pure HTML style tiles & desktop captures (.png gitignored)
   tokens/               # colors, typography, spacing, radii, shadows, motion + CSS/Tailwind bridges
   screenshots/audit/    # Desktop (1440px) & mobile (375px) captures + ux_audit_receipt.json
 ```
@@ -24,47 +24,61 @@ Establishes a project-specific design direction through structured grilling and 
 
 ## 4-Stage Execution Pipeline
 
-### Stage 0: Structured Grill (Existing Assets First)
+### Stage 0: Dual-Track Intake & Adaptive Grill (Existing Assets First)
 1. **Inspect Existing Project First**:
    - Read `package.json`, `tailwind.config.*`, global CSS, and representative screens.
    - In workspace monorepos (`apps/*`) or multi-CSS setups, clarify the target app (`--app`) and CSS entrypoint (`--css`).
    - If existing brand colors, fonts, or CSS custom properties exist, extract and preserve them as the baseline rather than overwriting them.
-2. **4-Axis Observable Grill (Max 3-4 Turns, 1-2 Questions/Turn)**:
-   - Do not use abstract adjectives ("modern", "clean", "minimal"). Ask concrete questions across these 4 axes only for unresolved decisions:
-     1. **Context & 3-Second Task**: Target users, viewing environment/lighting, primary viewport, and the single task completed in 3 seconds.
-     2. **Composition & Density**: Navigation shell (left rail, top bar, or single narrative stream), content width (`w-full` vs `max-w-*`), and visual rhythm.
-     3. **Polarity, Materiality & Type**: Light vs dark vs warm paper polarity, boundary separation (whitespace vs 1px borders vs surface tint contrast), corner radius geometry (`0px` sharp vs `4-6px` crisp vs `12px+` rounded), and Display/Sans/Mono character.
-     4. **Signature & Anti-Goals**: One dominant focal element (>= 50% visual weight) and 3 domain-specific clichés to exclude.
-   - **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
+2. **Choose Intake Track (Visual Reference Preferred, Natural Language Fallback)**:
+   - **Track 1 — Visual Reference Provided or MCP-Fetched (Preferred)**:
+     - When the user supplies 1-3 production screenshots/URLs (or a connected Visual Reference MCP such as `lazyweb` fetches domain screens), inspect them directly.
+     - **Deconstruct, Never Clone**: Extract abstract visual grammar only — surface luminance steps, whitespace ratio, vertical pacing, typographic scale, boundary method, notation/microcopy tone, interaction pattern, and **Asset Gap** (separate CSS/typography-achievable grammar from photography/3D/icon assets the project lacks). Never copy brand text, logos, or layout 1:1.
+     - Ask at most 1-2 targeted gap-fill turns for unresolved domain task, asset fallback, or anti-goals.
+   - **Track 2 — Natural Language Only (Open Intent First -> Adaptive Gap-Fill, Max 2-3 Turns)**:
+     - **Turn 1 (Open Vision Seed — Never Start with an A/B/C Menu)**: Invite freeform user intent first (all optional; `"none"` is valid):
+       1. Real sites, publications, products, or screenshots already in mind.
+       2. Desired atmosphere, density, focal detail, or strict dislikes/exclusions.
+       3. Available assets (photos, icons, 3D models, brand colors/fonts).
+     - **Internal 8-Dimension Coverage Matrix**: Map Turn 1 + existing code against all 8 dimensions needed to substitute for a visual reference:
+       1. Context & 3-second task
+       2. Aesthetic lineage & notation/microcopy tone
+       3. Composition shell & vertical pacing/whitespace
+       4. Polarity, materiality, boundary & chromatic restraint
+       5. Typography hierarchy & scale ratio
+       6. Focal visual substance & concrete craft details (not just a label)
+       7. Interaction & progressive disclosure
+       8. Asset strategy & 3 domain anti-goals
+     - **Turn 2-3 (Gap-Fill + Propose-and-Refine)**: Skip already-decided dimensions. If Turn 1 was empty or used abstract adjectives ("modern", "clean"), translate into 2-3 real-world medium/service anchors. Ask concrete observable questions **only** for the 2-3 most consequential missing dimensions, and bundle concrete domain-specific proposals for the remaining secondary dimensions so the user only confirms or adjusts.
+3. **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
 
-### Stage 0.5: Style Tiles Calibration & Approval Gate
-1. Create `.design/style-tiles/tiles.html` (self-contained, <= 280 lines) rendering **2-3 contrasting options** derived from Stage 0.
-   - Vary **spatial composition, negative space, and element placement** (not just accent colors or radii), using real web font CDNs and full-scale typographic hierarchy (display headline >= 40px against body 13-15px; never compress 3 options into cramped wireframe strips).
-   - **Chromatic Restraint**: Keep >= 90% of UI surfaces neutral; include **at least 1 strictly achromatic option** (zero chromatic accents — luminance, scale, whitespace, and inverse contrast only). In accented options, restrict the accent hue to **at most 1 functional role** (e.g., active indicator or primary CTA), avoiding LLM dark-mode clichés (terracotta+charcoal, slate-navy+cyan, dark+gold).
-   - **Domain Authenticity**: Never inject developer HUD decorations (`//`, `[TAG]`, `FIG.00`, `SEC-01`, terminal chrome) or empty dashed `<rect>` wireframe boxes unless the user's domain is explicitly developer/CAD tooling.
+### Stage 0.5: Pure Style Tiles Calibration & Approval Gate (Anti-Anchoring)
+1. Create `.design/style-tiles/tiles.html` (self-contained, `<= 180 lines`) rendering **2-3 contrasting pure style tiles** — **NOT throwaway mini landing pages**. Each tile presents:
+   - **Surface & Chromatic Restraint**: Neutral surfaces `>= 90%`; include **at least 1 strictly achromatic option** (zero chromatic accents — luminance, scale, whitespace, and inverse contrast only). In accented options, restrict accent hue to **at most 1 functional role** and avoid LLM dark-mode clichés (terracotta+charcoal, slate-navy+cyan, dark+gold).
+   - **Full-Scale Type & Notation Specimen**: Real web font CDNs with display headline `>= 40px`, body `14-15px`, and metadata formatted in the agreed notation tone (no unintended `//`, `[TAG]`, `FIG.00`, `SEC-01` HUD clutter unless the domain is developer/CAD tooling).
+   - **Component Specimen & Proportional Layout Schematic**: Primary CTA, secondary control, sample list/table row, plus a compact **abstract region-ratio diagram** (labeled proportion blocks contrasting spatial layout — never draw rough hero artwork/SVGs that Stage 1 might copy-paste).
 2. Capture the tiles without needing a dev server:
    ```powershell
    python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-only --skip-audit --allow-missing
    ```
-3. **Self-Visual-Critique (Mandatory 1-Pass Check)**: Open `tiles_1440.png` directly before showing the user. Check whether the tiles read like real production sites in the target domain rather than developer dashboards, wireframes, or accent-cliché clones. If any option fails, revise `tiles.html` and re-capture once.
+3. **Self-Visual-Critique (Mandatory 1-Pass Check)**: Open `tiles_1440.png` directly before showing the user. Check whether options genuinely contrast surfaces, type scale, notation tone, and spatial schematic without HUD clutter or cliché palettes; revise once and re-capture if needed.
 4. Present `tiles_1440.png` (or the local `tiles.html` path if Playwright is unavailable) and a brief summary. Proceed only after explicit user selection/approval.
 
-### Stage 1: Spec Commit & Integrated Build
+### Stage 1: Spec Commit, Craft Escalation & Integrated Build
 1. Scaffold `.design/` and resolve CSS integration:
    ```powershell
    python scripts/adapter.py [--app <dir>] [--css <path>]
    ```
-2. Complete `.design/BRIEF.md` across all 7 required sections (zero `[TBD]` placeholders; include a >= 5-line ASCII wireframe in Section 3) and inject chosen tile colors, **web font CDN imports** (unless offline constraints prohibit external CDNs), spacing, radii, and shadows into `.design/tokens/*.json`.
+2. Complete `.design/BRIEF.md` across all 7 required sections (zero `[TBD]` placeholders; `>= 5`-line ASCII wireframe in Section 3; explicit 3-item `Craft Escalation Spec` in Section 6) and inject chosen tile colors, **web font CDN imports** (unless offline constraints prohibit external CDNs), spacing, radii, and shadows into `.design/tokens/*.json`.
 3. Regenerate bridges and run the specification hard-guard:
    ```powershell
    python scripts/adapter.py --bridge-only
    python scripts/adapter.py --verify-spec
    ```
 4. Ensure `@import "<rel>/.design/tokens/theme.css";` (Tailwind v4) or `tokens.css` sits at **Line 1** of the global CSS entrypoint.
-5. Implement layout composition and semantic token styling (`bg-background`, `bg-surface`, `text-foreground`, `text-text-secondary`, `text-muted`, `bg-primary`, `border-border-default`) together directly from `BRIEF.md`:
+5. **Build with Zero Tile Recycling**: Never copy-paste markup, layout strips, or placeholder SVGs from `tiles.html`. Dedicate primary implementation effort (and dedicated data/renderer modules where appropriate) to delivering all 3 domain details in `BRIEF.md` Section 6 (`Craft Escalation Spec`) using semantic tokens (`bg-background`, `bg-surface`, `text-foreground`, `text-text-secondary`, `text-muted`, `bg-primary`, `border-border-default`):
    - Enforce semantic HTML landmarks and ARIA contracts; apply 4-state coverage (`Loading`, `Empty`, `Error`, `Populated`) **only** to async remote data views (never emit hidden 4-state DOM for static local views).
-   - Restrict spatial motion to `transform`, `opacity`, `filter` (<= 350ms) and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
-   - Prefer connected external asset capabilities (below) over hand-drawn code SVGs for complex icons, 3D scenes, or botanical/photographic visuals.
+   - Restrict spatial motion to `transform`, `opacity`, `filter` (`<= 350ms`) and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
+   - Prefer connected external asset capabilities (below) over hand-drawn code SVGs for complex icons, 3D scenes, or photographic visuals.
 
 ## Optional External Capabilities (MCP Loose Binding)
 
@@ -72,12 +86,12 @@ Never assume a specific MCP is installed; use host-connected tools when availabl
 
 | Capability | Artifact & Attribution Contract | Compatible Examples | Fallback When Unconnected |
 | :--- | :--- | :--- | :--- |
+| **Visual References** | Abstract visual grammar in `.design/BRIEF.md` (never clone) | `lazyweb` MCP, user screenshots/URLs | Stage 0 Track 2 (Open Intent + 8-Dimension Gap-Fill) |
 | **Vector Icons** | `public/assets/icons/` or clean SVG | `better-icons`, `iconify-mcp` | Installed icon package (`lucide`) or minimal geometric SVG |
 | **3D / PBR Assets** | `public/assets/models/*.glb` (web-compressed) + `.design/ASSETS.md` source/license | `mcp-for-blender` (Poly Haven, Sketchfab, Poly Pizza) | 2D photos, typography, or layered UI (no hand-coded SVG 3D) |
 | **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles MCP`, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
-| **Visual References** | Brief inspiration & layout cues | `lazyweb` MCP, user screenshots | Real-domain typographic & spatial conventions |
 
-### Stage 2: Objective Verification & Brief Alignment
+### Stage 2: Objective Verification, Craft Depth Review & Feedback Loop
 1. **Objective Static Lint (Max 3 Self-Heal Passes)**:
    ```powershell
    python scripts/lint_ui.py src/
@@ -87,9 +101,9 @@ Never assume a specific MCP is installed; use host-connected tools when availabl
    ```powershell
    python scripts/capture_ui.py
    ```
-   Verify `ux_audit_receipt.json` is `PASSED` (target size >= 24x24px, rendered contrast >= 4.5:1 / 3.0:1, zero horizontal overflow at `1440px` and `375px`). Self-heal tokens or layout if `FAILED`.
-3. **Visual Brief Alignment Review**:
-   Inspect the captured `desktop_1440.png` and `mobile_375.png` against `templates/root/REVIEW_CHECKLIST.md` (5 Brief Alignment questions).
+   Verify `ux_audit_receipt.json` is `PASSED` (target size `>= 24x24px`, rendered contrast `>= 4.5:1 / 3.0:1`, zero horizontal overflow at `1440px` and `375px`). Self-heal tokens or layout if `FAILED`.
+3. **Visual Brief Alignment & Craft Depth Review**:
+   Inspect captured `desktop_1440.png` and `mobile_375.png` against `templates/root/REVIEW_CHECKLIST.md` (all 6 questions, explicitly rejecting tile-clone flatness or nested 1px empty boxes).
 4. **Targeted Feedback Loop**:
    - Style changes (colors, spacing, fonts): update `.design/tokens/*.json`, run `python scripts/adapter.py --bridge-only`, and re-capture.
-   - Structure/hierarchy changes: update component code and `.design/BRIEF.md` together, then re-verify.
+   - Structure or craft depth changes: update component/renderer code and `.design/BRIEF.md` together, then re-verify.
