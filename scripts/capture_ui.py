@@ -216,7 +216,7 @@ def _capture_viewport(browser, target_url: str, width: int, height: int, is_mobi
 def _handle_missing_browser(reason: str, html_path: Path | None, allow_missing: bool) -> int:
     print(f"\n[ACTION REQUIRED] {reason}", file=sys.stderr)
     print("Install Playwright Chromium to enable headless capture:", file=sys.stderr)
-    print("  pip install playwright && npx playwright install chromium", file=sys.stderr)
+    print("  python -m pip install playwright && python -m playwright install chromium", file=sys.stderr)
     if html_path:
         print(f"Fallback preview: open '{html_path.resolve().as_posix()}' directly in your browser.", file=sys.stderr)
     return 0 if allow_missing else 1
