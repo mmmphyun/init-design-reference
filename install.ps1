@@ -139,4 +139,4 @@ if ($isLocal) {
 Write-Host "`nInstallation successful!" -ForegroundColor Green
 Write-Host "Skill installed at: $installPath"
 Write-Host "Verify adapter execution:"
-Write-Host "  python `"$([System.IO.Path]::Combine($installPath, 'scripts', 'adapter.py').Replace('\', '/'))`" `"reference`"" -ForegroundColor Cyan
+Write-Host "  python `"$([System.IO.Path]::Combine($installPath, 'scripts', 'adapter.py').Replace('\', '/'))`" `".design`"" -ForegroundColor Cyan

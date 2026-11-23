@@ -100,7 +100,7 @@ if [[ "$IS_LOCAL" == "true" ]]; then
   rm -rf "$INSTALL_PATH"
   mkdir -p "$INSTALL_PATH"
 
-  for item in SKILL.md README.md scripts templates; do
+  for item in SKILL.md README.md README.en.md CONTRIBUTING.md CONTRIBUTING.en.md LICENSE NOTICE.md scripts templates; do
     if [[ -e "$SCRIPT_DIR/$item" ]]; then
       cp -R "$SCRIPT_DIR/$item" "$INSTALL_PATH/"
     fi
@@ -131,7 +131,7 @@ else
   rm -rf "$INSTALL_PATH"
   mkdir -p "$INSTALL_PATH"
 
-  for item in SKILL.md README.md scripts templates; do
+  for item in SKILL.md README.md README.en.md CONTRIBUTING.md CONTRIBUTING.en.md LICENSE NOTICE.md scripts templates; do
     if [[ -e "$EXTRACTED_DIR/$item" ]]; then
       cp -R "$EXTRACTED_DIR/$item" "$INSTALL_PATH/"
     fi
@@ -142,4 +142,4 @@ echo ""
 echo "Installation successful!"
 echo "Skill installed at: $INSTALL_PATH"
 echo "Verify adapter execution:"
-echo "  python \"$INSTALL_PATH/scripts/adapter.py\" \"reference\""
+echo "  python \"$INSTALL_PATH/scripts/adapter.py\" \".design\""

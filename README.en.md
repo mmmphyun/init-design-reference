@@ -1,124 +1,74 @@
-# init-design-reference
+# init-design-reference (v2)
 
 English | [한국어](README.md)
 
-A next-generation design engineering framework that stops AI UI style drift through **Deterministic Anti-Slop Linting** and **Closed-Loop Vision Verification** for AI coding agents (Google Antigravity, Claude Code, Cursor, etc.).
+A **Brief-First** design engineering skill for AI coding agents (Google Antigravity, Claude Code, Cursor, etc.). Instead of falling back to static templates or aesthetic presets, it captures project-specific visual intent through a **4-Axis Structured Grill** and **HTML Style Tile Comparison**, persists decisions in `.design/BRIEF.md`, and verifies output with **objective accessibility linting** and **headless DOM UX auditing**.
 
 ---
 
-## 1. Real-World Engineering Proof
+## 1. What Changed in v2 (Brief-First & Zero Static Bias)
 
-### ① Zero-Touch Token Reverse-Traceability (Next.js 15 App Router)
-Demonstrated 0-diff component modification: Updating only `.design/tokens/colors.json` and regenerating CSS bridges modifies live production rendering without changing a single line of TSX code. Verified via headless Playwright capture.
+v2 removes the 5 dark-biased presets, 3-dial numbers, 45KB copied component recipes, and 17 aesthetic-opinion lint warnings, leaving a focused 4-stage pipeline:
+
+1. **Stage 0 (Structured Grill)**: Inspect existing project assets first, then ask 1-2 observable questions per turn (max 3-4 turns) across 4 axes (context & 3-second task, composition & density, polarity/materiality/typography, signature focal element & 3 anti-goals).
+2. **Stage 0.5 (HTML Style Tiles)**: Before writing app UI code, generate 2-3 contrasting options in `.design/style-tiles/tiles.html`, capture them via `capture_ui.py --html`, and wait for visual selection/approval.
+3. **Stage 1 (`.design/BRIEF.md` + Integrated Build)**: Commit decisions into the 7 mandatory sections of `.design/BRIEF.md`, validate zero `[TBD]` placeholders via `adapter.py --verify-spec`, and implement layout and semantic tokens together.
+4. **Stage 2 (Objective Lint & DOM UX Audit)**: Pass `lint_ui.py` (7 objective `ERROR` checks) and `capture_ui.py` (1440px/375px screenshots + WCAG target size, rendered contrast, overflow receipt), then review against the 5 Brief Alignment questions in `REVIEW_CHECKLIST.md`.
+
+---
+
+## 2. Engineering Proof
+
+### ① Zero-Diff Token Reverse-Traceability (Next.js 15 App Router)
+Updating `.design/tokens/colors.json` and running `adapter.py --bridge-only` updates live rendering with 0 changes to component TSX.
 
 | Baseline Rendering (`assets/baseline.png`) | Updated Token Rendering (`assets/updated.png`) |
 |:---:|:---:|
 | ![Baseline](assets/baseline.png) | ![Updated](assets/updated.png) |
-| `--surface`: `#12151c` (Cockpit Carbon)<br>`--accent`: `#10b981` (Phosphor Emerald) | `--surface`: `#171717` (Terminal Panel)<br>`--accent`: `#f59e0b` (Amber Phosphor CRT) |
+| `--surface`: `#12151c`<br>`--accent`: `#10b981` | `--surface`: `#171717`<br>`--accent`: `#f59e0b` |
 
-> **Note**: The color names and combinations above are mock test fixtures used solely to demonstrate the zero-diff CSS variable token-switching mechanism. They do not constitute an aesthetic recommendation or a genre default.
-
-```console
-$ git diff --stat app/components/MetricCard.tsx
-# 0 files changed, 0 insertions(+), 0 deletions(-) -> Perfect 0-diff achieved
-```
+> **Note**: These fixtures strictly demonstrate CSS variable token switching and are not aesthetic recommendations.
 
 ---
 
-### ② Deterministic Static Linter & Self-Healing Loop
-Lightweight regex-based static linter (`scripts/lint_ui.py`) detects accessibility flaws and hardcoded tokens, converging to `0 errors` via agent self-healing.
+### ② Objective Static Linter (`scripts/lint_ui.py`)
+Drops subjective taste warnings and checks hardcoded hex values plus objective accessibility/UX defects (7 `ERROR`, 2 `WARN`).
 
 ```console
-$ python scripts/lint_ui.py app/components/MetricCard.tsx
-
+$ python scripts/lint_ui.py src/
 --- UI Lint Findings ---
-[ERROR] app/components/MetricCard.tsx:71 (a11y-naked-outline-none)
-       outline-none detected on element without focus-visible:ring replacement (WCAG 2.4.7).
-[ERROR] app/components/MetricCard.tsx:102 (hardcoded-hex)
-       Hardcoded hex color detected (#1e293b). Use semantic tokens from colors.json.
-[WARN]  app/components/MetricCard.tsx:102 (layout-thrashing-animation)
-       Layout thrashing animation detected (transition-all). Animate spatial (transform, opacity) or state feedback (color, shadow) properties.
-[ERROR] app/components/MetricCard.tsx:105 (a11y-missing-alt)
-       <img> tag missing alt attribute (WCAG 1.1.1).
-[WARN]  app/components/MetricCard.tsx:107 (cliche-tracking-uppercase)
-       Generic AI 'uppercase tracking-widest' eyebrow label detected.
-
-Scan complete: 1 files inspected. Findings: 3 errors, 2 warnings.
-Lint FAILED. Rectify errors or align with reference/ tokens and patterns.
-
-# -> After 1 autonomous self-healing loop by the agent:
-$ python scripts/lint_ui.py app/components/MetricCard.tsx
-Scan complete: 1 files inspected. Findings: 0 errors, 2 warnings.
-Lint PASSED.
+[ERROR] src/Card.tsx:42 (hardcoded-hex)
+       Hardcoded hex color detected. Use semantic tokens from .design/tokens/colors.json.
+       Suggestion: Use semantic tokens from .design/tokens/colors.json: bg-background, bg-surface, bg-surface-secondary, text-foreground, text-text-secondary, text-muted
+[ERROR] src/Card.tsx:58 (a11y-non-semantic-interactive)
+       <div> with click handler lacks role, tabIndex, or keyboard handler.
 ```
 
 ---
 
-### ③ Design Specification Static Hard-Guard (`--verify-spec`)
-Statically verifies that Taste dials (1-10 bounds) and core required color tokens (`background.surface`, `background.primary`, `accent.primary`, `border.default`) exist with valid hex formats, preventing defect propagation before frontend code generation.
-
+### ③ BRIEF.md Specification Hard-Guard (`--verify-spec`)
+Blocks progress if `.design/BRIEF.md` is missing any of the 7 sections, leaves any `[TBD]`, or contains invalid token JSON/hex values.
 
 ```console
 $ python scripts/adapter.py --verify-spec
-[HARD-GUARD FAIL] .design\DESIGN.md is missing one of DESIGN_VARIANCE, VISUAL_DENSITY, MOTION_INTENSITY.
-# -> Returns non-zero exit code on spec mismatch so the caller can normalize configuration
+[HARD-GUARD FAIL] .design/BRIEF.md still contains unresolved [TBD] placeholders.
 ```
 
 ---
 
-## 2. Motivation & Core Mechanism
+## 3. Directory Layout (`.design/`)
 
-### Why AI-Generated UIs Always Look the Same (Attention Drift & Prior Regression)
-When tasked with frontend code, LLMs routinely converge toward generic purple/indigo gradients, rounded SaaS card soup, and habit-driven `tracking-widest uppercase` labels. As conversations grow, prompt instructions suffer attention drift, regressing to the statistical median (Slop) of training data.
-
-`init-design-reference` eliminates this across **4 Engineering Pillars**:
-1. **Tokens & 3-Dial Requirement Dials (`DESIGN.md`, `.design/tokens/*.json`)**: Adopts `leonxlnx/taste-skill` requirement recording dials (`DESIGN_VARIANCE`, `VISUAL_DENSITY`, `MOTION_INTENSITY`, scaled 1-10) separated from semantic tokens (context and hierarchy first, avoiding mechanical style mapping).
-2. **Proven Component Recipes (`.design/patterns/*.md`)**: Production React/TSX + Tailwind blocks for dense data tables, shells, forms, and spring physics.
-3. **Deterministic Linter (`scripts/lint_ui.py`)**: Static analysis inspired by `pbakaus/impeccable` and `vercel-labs/web-interface-guidelines`, mechanically blocking key accessibility defects (WCAG), non-semantic clickables (`<div onClick>`), paste-blocking, and hardcoded tokens with `[ERROR]`, while flagging AI clichés and motion risks as non-blocking `[WARN]`.
-4. **Closed-Loop Vision & DOM UX Audit (`scripts/capture_ui.py`)**: Uses Playwright to capture desktop/mobile viewports, measures rendered target sizes (WCAG 2.2), alpha-composited contrast, and overflow inspired by `plugin87/ux-ui-agent-skills`, issuing a cryptographic audit receipt (`ux_audit_receipt.json`) to enforce self-healing.
-
----
-
-### Framework Support & Architecture Neutrality
-- **Tier 1 Supported Stacks**: React / Next.js, Vue / Nuxt, Svelte / SvelteKit, Vanilla CSS.
-- **Build Tool Separation**: Vite is categorized as a bundler/build tool rather than a framework; actual framework conventions govern code generation.
-- **Core Principles vs Pattern Examples**:
-  - **Universal Core Support**: Semantic DOM, ARIA accessibility, design token SSOT, 4-state lifecycle, and motion physics remain strictly framework-neutral across all stacks.
-  - **Code Pattern Scope**: Full production recipes are provided in React/TSX as baseline. Vue 3 and Svelte 5 implementations are provided for core interactive and input patterns (`micro-interactions.md`, `forms-inputs.md`). For other patterns, agents follow the headless composition idioms in `COMPONENTS.md` using the target framework's primitives.
-- **Bridge Support Scope**:
-  - Automatically generated: Tailwind v4 (`theme.css` via `@theme`), Tailwind v3 (`tailwind.preset.js` via `presets` & `tokens.css`), Vanilla CSS (`tokens.css` via `:root`).
-  - Unsupported runtime engines (CSS-in-JS like styled-components, Emotion, Panda CSS): Reference `:root` CSS variables in `tokens.css`.
-
----
-
-## 3. Directory Layout (.design Goldilocks Architecture)
-
-```
-.design/                # Project runtime design repository (supports legacy reference/ fallback)
-  screenshots/          # UI target captures & audit runs (.gitignore applied)
-    audit/              # Output from scripts/capture_ui.py
-  tokens/               # Full design tokens preserved for project runtime
-    colors.json         # Hex values for surface, text, accents
-    spacing.json        # Rem-based vertical & horizontal rhythm
-    typography.json     # Role-based typography & official CDN font imports
-    radii.json          # Border radius tokens
-    shadows.json        # Depth models (Meng To ambient occlusion)
-    motion.json         # Durations, Apple spring physics & gesture constraints (Emil Kowalski)
-    theme.css           # Runtime CSS bridge (Tailwind v4 / Vanilla CSS)
-    tailwind.preset.js  # Runtime preset bridge (Tailwind v3)
-  patterns/             # Production component recipes (React/TSX, Vue 3, Svelte 5)
-    layout-shells.md    # High-density cockpit & asymmetric hero layouts
-    data-display.md     # 4-state data tables & anti-cliché telemetry cards
-    forms-inputs.md     # Accessible validated inputs & filter toolbars
-    micro-interactions.md # Tactile press, spring curves, hardware acceleration
-  DESIGN.md             # Single design constitution & 3-Dial Taste Configuration
+```text
+.design/
+  BRIEF.md              # 7-section design brief SSOT (wireframe, lineage, anti-goals)
+  style-tiles/          # Gate 0.5 contrasting style tile HTML & captures (.png gitignored)
+  tokens/               # colors, typography, spacing, radii, shadows, motion + runtime bridges
+  screenshots/audit/    # 1440px/375px captures + ux_audit_receipt.json
 ```
 
-> **Zero Repo Pollution**: Static guidelines (`notes/*.md`, `REVIEW_CHECKLIST.md`) remain isolated in the global skill and are referenced Just-In-Time (JIT) during component interaction and motion binding (`notes/interaction.md`) without cluttering the project codebase.
-
 ---
 
-## 4. Installation & Preset Scaffolding
+## 4. Installation & CLI Usage
 
 ### Global Skill Installation
 ```powershell
@@ -129,71 +79,34 @@ irm https://raw.githubusercontent.com/mmmphyun/init-design-reference/main/instal
 curl -fsSL https://raw.githubusercontent.com/mmmphyun/init-design-reference/main/install.sh | bash
 ```
 
-### Domain Preset Scaffolding (`--preset`)
+### Core Commands
 ```powershell
-# Balanced modern SaaS baseline (Variance: 5, Density: 7, Motion: 4)
-python "scripts/adapter.py"
+# Scaffold .design/BRIEF.md, neutral tokens, and CSS/Tailwind bridges
+python scripts/adapter.py [--app apps/web] [--css src/styles/main.css]
 
-# High-density B2B data cockpit & telemetry (Variance: 3, Density: 9, Motion: 2)
-python "scripts/adapter.py" --preset b2b-dense
+# Regenerate bridges after token edits and verify BRIEF completeness
+python scripts/adapter.py --bridge-only
+python scripts/adapter.py --verify-spec
 
-# Workspace Monorepo Target (--app)
-python "scripts/adapter.py" --preset b2b-dense --app apps/web
+# Capture local Stage 0.5 style tiles without a dev server
+python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-only --skip-audit --allow-missing
 
-# Explicit CSS Entrypoint Override (--css)
-python "scripts/adapter.py" --css src/styles/main.css
-
-# Airy asymmetric showcase & landing (Variance: 8, Density: 3, Motion: 5)
-python "scripts/adapter.py" --preset editorial-minimal
-
-# Terminal/developer tool aesthetic (Variance: 4, Density: 8, Motion: 1)
-python "scripts/adapter.py" --preset technical-mono
-
-# Tactile spring physics & fluid gestures (Variance: 6, Density: 5, Motion: 9)
-python "scripts/adapter.py" --preset apple-fluid
+# Run Stage 2 objective lint and DOM UX audit on running app
+python scripts/lint_ui.py src/
+python scripts/capture_ui.py
 ```
-
----
-
-## 5. Autonomous 5-Gate Self-Driving Loop
-
-Agents strictly adhere to the 5-Gate Golden Boundary:
-
-1. **Gate 0: Smart Alignment (High-Touch Dialog & Hard-Guard)**:
-   - Identify existing project identity & track the 7-Decision Matrix (confirmed / existing project / undefined / assumption).
-   - Detect workspace monorepos and clarify ambiguous CSS entrypoints.
-   - Adaptive Deep Probe dynamically synthesizes 3 Taste dials (1~10) and brand tokens (integrating color-palette-mcp for dynamic 50~900 scale semantic mapping and accessibility verification to avoid static preset bias).
-   - **User Approval Gate (Strict Lock)**: Execution of `adapter.py` and file generation is strictly blocked until explicit user confirmation.
-   - Run `python scripts/adapter.py --verify-spec` to enforce specification validity (dials 1~10 and required tokens).
-2. **Phase 1: Semantic Skeleton (Craft)**: Structural hierarchy and pure ARIA roles without decorative styling (React, Vue, Svelte, HTML common).
-3. **Phase 2: Token & Surface Binding (Bind)**: Bind exclusively to `.design/tokens/*.json` semantic classes and CSS variables (zero hardcoded hex).
-4. **Phase 3: Deterministic Lint & Self-Healing (Critique)**:
-   ```powershell
-   python scripts/lint_ui.py src/
-   ```
-   Autonomously patches objective `[ERROR]` violations (a11y and missing tokens) within 3 retries until 0 errors are achieved.
-5. **Phase 4: Completeness, DOM UX Audit & Vision Verification (Harden)**:
-   - Implement Loading (skeleton), Empty, Error, and Populated states for asynchronous data views.
-   - Execute Playwright headless audit and deterministic DOM UX measurement:
-     ```powershell
-     python scripts/capture_ui.py
-     ```
-   - If `ux_audit_receipt.json` fails (target sizes < 24px, contrast < 4.5:1, horizontal overflow), autonomously patch tokens or markup and re-capture.
-   - Perform UX heuristic and persona Red-Flag self-diagnosis per `REVIEW_CHECKLIST.md`.
-   - On styling feedback (colors, spacing, fonts), update tokens in `tokens/*.json`. On layout/structural feedback, modify framework component code (TSX / Vue / Svelte / HTML).
 
 ---
 
 ## License & Credits
 
-- Licensed under the [MIT License](LICENSE).
-- Rooted in the pioneering research of open-source visionaries:
-  - **Emil Kowalski** ([emilkowalski/skills](https://github.com/emilkowalski/skills), MIT) - Micro-interactions & spring physics
-  - **Paul Bakaus** ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache 2.0) - Deterministic anti-pattern rules & lifecycle
-  - **Leon Linz** ([leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT) - 3-Dial Taste framework
-  - **plugin87** ([plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT) - Rendered DOM target size/contrast measurement & audit receipt architecture
-  - **Vercel** ([vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), MIT) - Web interface guidelines & UX anti-pattern contracts
-  - **Damir Sokolovsky** ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0) - Quiet Chrome & 9-Pass Redline review architecture
-  - **Addy Osmani** - Accessibility & semantic web contracts
+- Distributed under the [MIT License](LICENSE).
+- Active verification rules and concepts are built upon:
+  - **Paul Bakaus** ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache 2.0) - Static detector structure & accessibility rules
+  - **Addy Osmani** ([addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills), MIT) - WCAG contrast & semantic accessibility contracts
+  - **Vercel** ([vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), MIT) - Objective web UX/a11y defect rules
+  - **plugin87** ([plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), MIT) - Rendered DOM target size, contrast measurement & `ux_audit_receipt.json`
+  - **Anthropic** (`frontend-design`) - Brief intake interview & single focal element principle
+  - **Microsoft Playwright** (Apache 2.0) - Headless Chromium capture engine
 
-See [NOTICE.md](NOTICE.md) for full license texts and attributions.
+See [NOTICE.md](NOTICE.md) for full license notices.
