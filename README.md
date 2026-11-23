@@ -61,17 +61,6 @@ v1에 있던 어두운 테마 프리셋 5종, 45KB 분량의 고정 컴포넌트
 * `arch-baseline`: `lint_ui.py` 검사에서 `:root` 직접 기재 색상 11건이 오류로 잡혔습니다. `capture_ui.py` 실측에서는 상단 이동 링크 높이가 `20.2px`로 WCAG `24px` 기준을 못 맞췄고 `375px` 모바일 뷰포트에서 콘텐츠 폭이 `454px`로 넘쳐 총 3건의 UX 오류가 발생했습니다.
 * `arch-v2-ref`: `adapter.py --verify-spec`을 통과했고 `lint_ui.py` 오류와 경고가 모두 `0건`이었습니다. `capture_ui.py`에서도 `1440px` 데스크톱 175개 항목과 `375px` 모바일 170개 항목 모두 오류 0건으로 `PASSED` 판정을 받았습니다. 시안 코드를 복사하지 않고 `folio-3d.js` 입체 폴딩 무대, `blueprint-renderer.js` 평면·단면 SVG 렌더러, 개방형 아카이브 원장, `<dialog>` 상세 도록으로 나눈 총 93.8KB 모듈 코드로 작성했습니다.
 
-### 3) 컴포넌트 코드 수정 없는 토큰 교체
-
-`.design/tokens/colors.json` 값만 바꾼 뒤 `adapter.py --bridge-only`를 실행하면 컴포넌트 TSX 코드를 건드리지 않고 화면 테마를 바꿀 수 있습니다.
-
-| 기준 화면 `assets/baseline.png` | 토큰 변경 후 `assets/updated.png` |
-|:---:|:---:|
-| ![Baseline](assets/baseline.png) | ![Updated](assets/updated.png) |
-| `--surface`: `#12151c`<br>`--accent`: `#10b981` | `--surface`: `#171717`<br>`--accent`: `#f59e0b` |
-
-> 위 두 이미지는 CSS 변수 토큰 교체 동작만 보여주는 테스트 예시이며 기본 권장 테마가 아닙니다.
-
 ---
 
 ## 4. 지원 환경과 생성 구조

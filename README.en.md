@@ -61,17 +61,6 @@ Direct measurements run on the final outputs:
 * **`arch-baseline`**: `lint_ui.py` failed with `11` hardcoded-hex errors in `:root`. `capture_ui.py` failed with `3` UX errors—a `20.2px` back-to-top link below WCAG `24px` height and `454px` horizontal overflow inside the `375px` mobile viewport.
 * **`arch-v2-ref`**: Passed `adapter.py --verify-spec`, reported `0` errors and `0` warnings in `lint_ui.py`, and achieved `PASSED` in `capture_ui.py` across `175` desktop checks and `170` mobile checks. Rather than cloning tile snippets, the build spans `93.8 KB` of modular JS covering a `preserve-3d` folding pavilion stage in `folio-3d.js`, data-driven plan and section SVG drawing generation in `blueprint-renderer.js`, an open ledger list, and a native `<dialog>` exhibition dossier.
 
-### 3) Token Switching Without Touching Components
-
-Updating `.design/tokens/colors.json` and running `adapter.py --bridge-only` updates rendered UI styling without modifying component TSX files.
-
-| Baseline `assets/baseline.png` | After Token Update `assets/updated.png` |
-|:---:|:---:|
-| ![Baseline](assets/baseline.png) | ![Updated](assets/updated.png) |
-| `--surface`: `#12151c`<br>`--accent`: `#10b981` | `--surface`: `#171717`<br>`--accent`: `#f59e0b` |
-
-> These test fixtures only demonstrate CSS-variable token swapping and are not recommended default themes.
-
 ---
 
 ## 4. Supported Stacks & `.design/` Layout
