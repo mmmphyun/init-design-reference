@@ -38,12 +38,16 @@ Establishes a project-specific design direction through structured grilling and 
    - **Strict Lock**: Do not run `adapter.py` or write app UI code before Stage 0.5 approval.
 
 ### Stage 0.5: Style Tiles Calibration & Approval Gate
-1. Create `.design/style-tiles/tiles.html` (self-contained, <= 150 lines) rendering **2-3 contrasting options** derived from Stage 0. Vary **spatial composition and card placement** (not just colors or radii) alongside polarity, typography hierarchy, boundary style, primary CTA, and a domain specimen block.
+1. Create `.design/style-tiles/tiles.html` (self-contained, <= 280 lines) rendering **2-3 contrasting options** derived from Stage 0.
+   - Vary **spatial composition, negative space, and element placement** (not just accent colors or radii), using real web font CDNs and full-scale typographic hierarchy (display headline >= 40px against body 13-15px; never compress 3 options into cramped wireframe strips).
+   - **Chromatic Restraint**: Keep >= 90% of UI surfaces neutral; include **at least 1 strictly achromatic option** (zero chromatic accents — luminance, scale, whitespace, and inverse contrast only). In accented options, restrict the accent hue to **at most 1 functional role** (e.g., active indicator or primary CTA), avoiding LLM dark-mode clichés (terracotta+charcoal, slate-navy+cyan, dark+gold).
+   - **Domain Authenticity**: Never inject developer HUD decorations (`//`, `[TAG]`, `FIG.00`, `SEC-01`, terminal chrome) or empty dashed `<rect>` wireframe boxes unless the user's domain is explicitly developer/CAD tooling.
 2. Capture the tiles without needing a dev server:
    ```powershell
    python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-only --skip-audit --allow-missing
    ```
-3. Present `tiles_1440.png` (or the local `tiles.html` path if Playwright is unavailable) and a brief summary. Proceed only after explicit user selection/approval.
+3. **Self-Visual-Critique (Mandatory 1-Pass Check)**: Open `tiles_1440.png` directly before showing the user. Check whether the tiles read like real production sites in the target domain rather than developer dashboards, wireframes, or accent-cliché clones. If any option fails, revise `tiles.html` and re-capture once.
+4. Present `tiles_1440.png` (or the local `tiles.html` path if Playwright is unavailable) and a brief summary. Proceed only after explicit user selection/approval.
 
 ### Stage 1: Spec Commit & Integrated Build
 1. Scaffold `.design/` and resolve CSS integration:
@@ -71,6 +75,7 @@ Never assume a specific MCP is installed; use host-connected tools when availabl
 | **Vector Icons** | `public/assets/icons/` or clean SVG | `better-icons`, `iconify-mcp` | Installed icon package (`lucide`) or minimal geometric SVG |
 | **3D / PBR Assets** | `public/assets/models/*.glb` (web-compressed) + `.design/ASSETS.md` source/license | `mcp-for-blender` (Poly Haven, Sketchfab, Poly Pizza) | 2D photos, typography, or layered UI (no hand-coded SVG 3D) |
 | **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles MCP`, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
+| **Visual References** | Brief inspiration & layout cues | `lazyweb` MCP, user screenshots | Real-domain typographic & spatial conventions |
 
 ### Stage 2: Objective Verification & Brief Alignment
 1. **Objective Static Lint (Max 3 Self-Heal Passes)**:
