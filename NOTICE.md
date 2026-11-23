@@ -124,3 +124,77 @@ This project incorporates and adapts ideas, specifications, and verification tec
   The above copyright notice and this permission notice shall be included in all
   copies or substantial portions of the Software.
   ```
+
+---
+
+## 7. emilkowalski/skills
+- **Author**: Emil Kowalski
+- **Repository**: [https://github.com/emilkowalski/skills](https://github.com/emilkowalski/skills)
+- **License**: MIT License
+- **Usage in this project**:
+  - Layout-thrashing transition prevention rule (`layout-thrashing-animation`) in `scripts/lint_ui.py` and transform/opacity motion bounds (`<= 350ms`) in `SKILL.md`.
+- **Notice**:
+  ```
+  MIT License
+
+  Copyright (c) 2025 Emil Kowalski
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  ```
+
+---
+
+## 8. elayadesign/ai-design-skills
+- **Author**: Elaya Design
+- **Repository**: [https://github.com/elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills)
+- **License**: MIT License
+- **Usage in this project**:
+  - 13-step spacing scale structure (`none` through `5xl`) in `templates/tokens/spacing.json`.
+- **Notice**:
+  ```
+  MIT License
+
+  Copyright (c) 2025 Elaya Design
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  ```
+
+---
+
+## 9. heydamir/unslop
+- **Author**: Damir Sokolovsky (@heydamir)
+- **Repository**: [https://github.com/heydamir/unslop](https://github.com/heydamir/unslop)
+- **License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- **Usage in this project**:
+  - Conceptual influence of Quiet Chrome / supporting chrome restraint in `templates/root/BRIEF.md` Section 6 (v1 visual slop regex rules and 9-Pass review checklist were removed in v2).
+- **Notice**:
+  ```
+  Creative Commons Attribution 4.0 International Public License (CC BY 4.0)
+
+  Copyright (c) 2025-2026 Damir Sokolovsky (@heydamir)
+  https://github.com/heydamir/unslop
+
+  You are free to:
+  Share — copy and redistribute the material in any medium or format for any purpose, even commercially.
+  Adapt — remix, transform, and build upon the material for any purpose, even commercially.
+
+  Under the following terms:
+  Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+  You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+  ```

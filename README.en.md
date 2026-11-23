@@ -153,4 +153,4 @@ Reference search, modern web API guides, and 3D or icon tooling stay outside `in
 ## License & Credits
 
 * Released under the [MIT License](LICENSE).
-* Full attribution and license texts live in [NOTICE.md](NOTICE.md), including Paul Bakaus (`pbakaus/impeccable`), Addy Osmani (`addyosmani/web-quality-skills`), Vercel (`vercel-labs/web-interface-guidelines`), plugin87 (`plugin87/ux-ui-agent-skills`), Anthropic (`frontend-design`), and Microsoft Playwright.
+* Full attribution and license texts live in [NOTICE.md](NOTICE.md), including Paul Bakaus (`pbakaus/impeccable`), Addy Osmani (`addyosmani/web-quality-skills`), Vercel (`vercel-labs/web-interface-guidelines`), plugin87 (`plugin87/ux-ui-agent-skills`), Emil Kowalski (`emilkowalski/skills`), Elaya Design (`elayadesign/ai-design-skills`), Damir Sokolovsky (`heydamir/unslop`), Anthropic (`frontend-design`), and Microsoft Playwright.
