@@ -16,7 +16,7 @@
 ## 3. Composition Grammar
 - **Navigation Shell**: [TBD]
 - **Content Width & Density**: [TBD]
-- **Vertical Pacing & Whitespace Rhythm (Above-the-Fold vs Secondary Sections)**: [TBD]
+- **Opening Screen Fit & Vertical Pacing (Direct Content/Workspace vs Earned Hero; Above-the-Fold vs Secondary Sections)**: [TBD]
 - **Interaction & Progressive Disclosure (Detail Entry, Filter Feedback, Motion Feel)**: [TBD]
 - **Structural Wireframe**:
 ```text
@@ -34,7 +34,7 @@
 - **Corner Radius Rule**: [TBD]
 
 ## 5. Typography & Scale Contract
-- **Font Selection & Rationale (Display / Sans / Mono)**: [TBD]
+- **Font Selection & Rationale (Max 2 Families; Prefer tabular-nums Over 3rd Mono Unless Code/Terminal)**: [TBD]
 - **Heading-to-Body Scale Ratio**: [TBD]
 
 ## 6. Signature Focal Element

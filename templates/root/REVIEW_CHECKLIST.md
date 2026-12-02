@@ -11,5 +11,5 @@ Complete all mechanical gates first, then inspect `.design/screenshots/audit/` i
 2. **Craft Escalation & Anti-Wireframe**: Did Stage 1 deliver all 3 concrete domain details from `BRIEF.md` Section 6 (`Craft Escalation Spec`) rather than recycling Stage 0.5 tile code or leaving nested 1px empty boxes?
 3. **Project Anti-Goals & Notation Discipline**: Are all 3 anti-goals in `BRIEF.md` Section 7 absent, and do labels/numbers follow `BRIEF.md` Section 2 (`Notation & Microcopy Tone`) without unintended `//` or `[TAG]` HUD clutter?
 4. **Inertia & Repetition**: Were repetitive cards, eyebrow tags, status badges, and decorative icons removed wherever spacing or dividers suffice?
-5. **Typographic & Surface Separation**: Do heading-to-body ratio, chromatic restraint (>= 90% neutral), and vertical pacing match `BRIEF.md` Sections 3-5 without flat visual weight?
-6. **Real-Content Breathing (375px & 1440px)**: Do domain identifiers, mixed Korean/English strings, and primary actions breathe naturally with no dead space or clipping?
+5. **Typography Discipline & Surface Separation**: Are font families `<= 2` (using `tabular-nums` for metrics), body/list sizes consistent (zero `< 13px` text above the fold), heading-to-body ratio clear, neutral surfaces `>= 90%`, and vertical pacing matched to `BRIEF.md` Sections 3-5?
+6. **Opening Fit, Scrolled Separation & Breathing (375px & 1440px)**: Do content/workspace views skip unneeded hero banners, do scrolled/fixed headers separate cleanly from content, and do Korean/English strings breathe without clipping?

@@ -133,7 +133,7 @@ python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-onl
 
 # Run Stage 2 objective lint and live DOM UX audit
 python scripts/lint_ui.py src/
-python scripts/capture_ui.py
+python scripts/capture_ui.py [--with-folds]
 ```
 
 ---
@@ -153,4 +153,4 @@ Reference search, modern web API guides, and 3D or icon tooling stay outside `in
 ## License & Credits
 
 * Released under the [MIT License](LICENSE).
-* Full attribution and license texts live in [NOTICE.md](NOTICE.md), including Paul Bakaus (`pbakaus/impeccable`), Addy Osmani (`addyosmani/web-quality-skills`), Vercel (`vercel-labs/web-interface-guidelines`), plugin87 (`plugin87/ux-ui-agent-skills`), Emil Kowalski (`emilkowalski/skills`), Elaya Design (`elayadesign/ai-design-skills`), Damir Sokolovsky (`heydamir/unslop`), Anthropic (`frontend-design`), and Microsoft Playwright.
+* Full attribution and license texts live in [NOTICE.md](NOTICE.md), including Paul Bakaus (`pbakaus/impeccable`), Addy Osmani (`addyosmani/web-quality-skills`), Vercel (`vercel-labs/web-interface-guidelines`), plugin87 (`plugin87/ux-ui-agent-skills`), Emil Kowalski (`emilkowalski/skills`), Elaya Design (`elayadesign/ai-design-skills`), Damir Sokolovsky (`heydamir/unslop`), Google Gemini ([google-gemini/demolab](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) `gemini-frontend-design`, Apache-2.0), Anthropic (`frontend-design`), and Microsoft Playwright.

@@ -55,7 +55,7 @@ Establishes a project-specific design direction through visual reference deconst
 
 ### Stage 0.5: Pure Style Tiles Calibration & Approval Gate (Anti-Anchoring)
 1. Create `.design/style-tiles/tiles.html` (self-contained, `<= 180 lines`) rendering **2-3 contrasting pure style tiles** — **NOT throwaway mini landing pages**. Each tile presents:
-   - **Surface & Chromatic Restraint**: Neutral surfaces `>= 90%`; include **at least 1 strictly achromatic option** (zero chromatic accents — luminance, scale, whitespace, and inverse contrast only). In accented options, restrict accent hue to **at most 1 functional role** and avoid LLM dark-mode clichés (terracotta+charcoal, slate-navy+cyan, dark+gold).
+   - **Surface & Chromatic Restraint**: Neutral surfaces `>= 90%`; include **at least 1 strictly achromatic option** (zero chromatic accents — luminance, scale, whitespace, and inverse contrast only). In accented options, restrict accent hue to **at most 1 functional role** and avoid LLM clichés (warm beige+terracotta, dark slate+neon purple, terracotta+charcoal, dark+gold).
    - **Full-Scale Type & Notation Specimen**: Real web font CDNs with display headline `>= 40px`, body `14-15px`, and metadata formatted in the agreed notation tone (no unintended `//`, `[TAG]`, `FIG.00`, `SEC-01` HUD clutter unless the domain is developer/CAD tooling).
    - **Component Specimen & Proportional Layout Schematic**: Primary CTA, secondary control, sample list/table row, plus a compact **abstract region-ratio diagram** (labeled proportion blocks contrasting spatial layout — never draw rough hero artwork/SVGs that Stage 1 might copy-paste).
 2. Capture the tiles without needing a dev server:
@@ -78,8 +78,9 @@ Establishes a project-specific design direction through visual reference deconst
    ```
 4. Ensure `@import "<rel>/.design/tokens/theme.css";` (Tailwind v4) or `tokens.css` sits at **Line 1** of the global CSS entrypoint.
 5. **Build with Zero Tile Recycling**: Never copy-paste markup, layout strips, or placeholder SVGs from `tiles.html`. Dedicate primary implementation effort (and dedicated data/renderer modules where appropriate) to delivering all 3 domain details in `BRIEF.md` Section 6 (`Craft Escalation Spec`) using semantic tokens (`bg-background`, `bg-surface`, `text-foreground`, `text-text-secondary`, `text-muted`, `bg-primary`, `border-border-default`):
+   - Match opening screen to format: content/workspace views (dashboards, docs, news, tools) open directly into live content without a marketing hero banner; keep font families `<= 2` (use `font-variant-numeric: tabular-nums` instead of a 3rd monospace font for numbers/prices unless building a code/terminal tool) and avoid `< 13px` text above the fold.
    - Enforce semantic HTML landmarks and ARIA contracts; apply 4-state coverage (`Loading`, `Empty`, `Error`, `Populated`) **only** to async remote data views (never emit hidden 4-state DOM for static local views).
-   - Restrict spatial motion to `transform`, `opacity`, `filter` (`<= 350ms`) and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
+   - Restrict spatial motion to `transform`, `opacity`, `filter` (`<= 350ms`), avoid `transition: all` / `transition-all`, and honor `@media (prefers-reduced-motion: reduce)`. Zero hardcoded hex colors.
    - Prefer connected external asset capabilities (below) over hand-drawn code SVGs for complex icons, 3D scenes, or photographic visuals.
 
 ## Optional External Capabilities (MCP & Skill Loose Binding)
@@ -90,6 +91,7 @@ Never assume a specific MCP or companion skill is installed; use host-connected 
 | :--- | :--- | :--- | :--- |
 | **Visual References** | Abstract visual grammar in `.design/BRIEF.md` (never clone) | `lazyweb` MCP, user screenshots/URLs | Stage 0 Track 2 (Open Intent + 8-Dimension Gap-Fill) |
 | **Modern Web APIs** | Native HTML/CSS/DOM standards + Baseline fallbacks | `modern-web-guidance` skill | Standard semantic HTML/CSS (`<dialog>`, `prefers-reduced-motion`) |
+| **Custom Imagery** | Project-relative assets matching container aspect ratio + `.design/ASSETS.md` | Host `generate_image` / image-gen MCP, user media | Bespoke SVG/Canvas, typography, or Stage 0 Asset Gap substitution (never guess external URLs) |
 | **Vector Icons** | `public/assets/icons/` or clean SVG | `better-icons`, `iconify-mcp` | Installed icon package (`lucide`) or minimal geometric SVG |
 | **3D / PBR Assets** | `public/assets/models/*.glb` (web-compressed) + `.design/ASSETS.md` source/license | `mcp-for-blender` (Poly Haven, Sketchfab, Poly Pizza) | 2D photos, typography, or layered UI (no hand-coded SVG 3D) |
 | **Motion / Media** | `public/assets/media/` + `prefers-reduced-motion` | `LottieFiles` skill/MCP, stock/user media | CSS GPU (`transform`, `opacity`) or `GSAP` / `Lenis` / `Motion` |
@@ -102,9 +104,9 @@ Never assume a specific MCP or companion skill is installed; use host-connected 
    Fix all blocking `[ERROR]` violations (hardcoded hex, naked `outline-none`, missing `alt`, `<div onClick>`, unlabeled icon buttons, paste-blocking, disabled zoom).
 2. **Headless Capture & DOM UX Audit**:
    ```powershell
-   python scripts/capture_ui.py
+   python scripts/capture_ui.py [--with-folds]
    ```
-   Verify `ux_audit_receipt.json` is `PASSED` (target size `>= 24x24px`, rendered contrast `>= 4.5:1 / 3.0:1`, zero horizontal overflow at `1440px` and `375px`). Self-heal tokens or layout if `FAILED`.
+   Verify `ux_audit_receipt.json` is `PASSED` (target size `>= 24x24px`, rendered contrast `>= 4.5:1 / 3.0:1`, zero horizontal overflow at `1440px` and `375px`). Pass `--with-folds` to also capture opening viewport (`_fold.png`) and scrolled header state (`_scrolled.png`). Self-heal tokens or layout if `FAILED`.
 3. **Visual Brief Alignment & Craft Depth Review**:
    Inspect captured `desktop_1440.png` and `mobile_375.png` against `templates/root/REVIEW_CHECKLIST.md` (all 6 questions, explicitly rejecting tile-clone flatness or nested 1px empty boxes).
 4. **Targeted Feedback Loop**:

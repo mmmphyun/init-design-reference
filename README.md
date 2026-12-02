@@ -139,7 +139,7 @@ python scripts/capture_ui.py --html .design/style-tiles/tiles.html --desktop-onl
 
 # Stage 2 정적 린트 및 실행 중인 로컬 앱 UX 실측
 python scripts/lint_ui.py src/
-python scripts/capture_ui.py
+python scripts/capture_ui.py [--with-folds]
 ```
 
 ---
@@ -159,4 +159,4 @@ python scripts/capture_ui.py
 ## 라이선스 및 출처
 
 * [MIT License](LICENSE) 조건으로 배포합니다.
-* 검증 규칙과 설계 영감을 참고한 원저작물은 [NOTICE.md](NOTICE.md)에 전문과 함께 수록되어 있습니다. 주요 참고 프로젝트는 Paul Bakaus의 [pbakaus/impeccable](https://github.com/pbakaus/impeccable), Addy Osmani의 [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills), Vercel의 [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), plugin87의 [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), Emil Kowalski의 [emilkowalski/skills](https://github.com/emilkowalski/skills), Elaya Design의 [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills), Damir Sokolovsky의 [heydamir/unslop](https://github.com/heydamir/unslop), Anthropic의 `frontend-design`, Microsoft Playwright입니다.
+* 검증 규칙과 설계 영감을 참고한 원저작물은 [NOTICE.md](NOTICE.md)에 전문과 함께 수록되어 있습니다. 주요 참고 프로젝트는 Paul Bakaus의 [pbakaus/impeccable](https://github.com/pbakaus/impeccable), Addy Osmani의 [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills), Vercel의 [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), plugin87의 [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), Emil Kowalski의 [emilkowalski/skills](https://github.com/emilkowalski/skills), Elaya Design의 [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills), Damir Sokolovsky의 [heydamir/unslop](https://github.com/heydamir/unslop), Google Gemini의 [google-gemini/demolab](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design)(`gemini-frontend-design`, Apache-2.0), Anthropic의 `frontend-design`, Microsoft Playwright입니다.

@@ -198,3 +198,31 @@ This project incorporates and adapts ideas, specifications, and verification tec
   Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
   You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
   ```
+
+---
+
+## 10. google-gemini/demolab (skills/gemini-frontend-design)
+- **Author**: Google LLC (Google Gemini)
+- **Repository**: [https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design)
+- **License**: Apache License, Version 2.0
+- **Usage & Modifications in this project**:
+  - Opening-format-fit information architecture principle (skip hero banners on content/workspace formats) and custom imagery loose-binding contract adapted into `SKILL.md` and `templates/root/BRIEF.md`.
+  - Typography discipline guidance (`<= 2` font families, `tabular-nums` instead of a 3rd monospace font, consistent body/list scale, `< 13px` above-the-fold guard) and scrolled/above-the-fold viewport inspection adapted into `templates/root/REVIEW_CHECKLIST.md` and `scripts/capture_ui.py`.
+  - Vanilla CSS `transition: all` / `transition-property: all` detection added to `scripts/lint_ui.py`.
+  - Upstream opinionated style and copy bans (eyebrow/badge/numbering/50-50 split/em-dash prohibitions) were intentionally excluded to preserve v2's zero-static-taste-preset architecture.
+- **Notice**:
+  ```
+  Copyright 2026 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  ```
