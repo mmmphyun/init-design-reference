@@ -360,18 +360,40 @@ def check_linter_and_capture_cli() -> bool:
             _log(f"lint_ui.py falsely flagged clean file:\n{res_clean.stdout}", "FAIL")
             return False
 
-        # 4. capture_ui.py smoke checks (URL advisory + local HTML style tile mode)
+        # 4. Vanilla CSS transition: all 및 안전 속성 구분 검증
+        bad_css = temp_dir / "thrash.css"
+        bad_css.write_text(
+            ".btn { transition: all 0.2s ease; }\n"
+            ".box { transition-property: all; }\n",
+            encoding="utf-8",
+        )
+        res_css_warn = _run([sys.executable, linter_py, str(bad_css)])
+        if res_css_warn.returncode != 0 or "Findings: 0 errors (blocking), 2 warnings." not in res_css_warn.stdout:
+            _log(f"lint_ui.py failed to flag Vanilla CSS transition: all:\n{res_css_warn.stdout}", "FAIL")
+            return False
+
+        good_css = temp_dir / "safe.css"
+        good_css.write_text(
+            ".btn { transition: transform 200ms ease-out, opacity 200ms ease-out; }\n",
+            encoding="utf-8",
+        )
+        res_css_ok = _run([sys.executable, linter_py, str(good_css)])
+        if res_css_ok.returncode != 0 or "Findings: 0 errors (blocking), 0 warnings." not in res_css_ok.stdout:
+            _log(f"lint_ui.py falsely flagged safe CSS transition:\n{res_css_ok.stdout}", "FAIL")
+            return False
+
+        # 5. capture_ui.py smoke checks (URL advisory + local HTML style tile + --with-folds mode)
         if _run([sys.executable, capture_py, "--allow-missing", "--advisory"]).returncode != 0:
             _log("capture_ui.py --allow-missing --advisory failed.", "FAIL")
             return False
         tiles_html = temp_dir / "tiles.html"
-        tiles_html.write_text("<!doctype html><html><body><h1>Style Tile A</h1></body></html>", encoding="utf-8")
-        res_html = _run([sys.executable, capture_py, "--html", str(tiles_html), "--desktop-only", "--skip-audit", "--allow-missing"])
+        tiles_html.write_text("<!doctype html><html><body style='min-height:1800px'><h1>Style Tile A</h1></body></html>", encoding="utf-8")
+        res_html = _run([sys.executable, capture_py, "--html", str(tiles_html), "--desktop-only", "--skip-audit", "--allow-missing", "--with-folds"])
         if res_html.returncode != 0:
-            _log(f"capture_ui.py --html mode failed:\n{res_html.stderr}", "FAIL")
+            _log(f"capture_ui.py --html --with-folds mode failed:\n{res_html.stderr}", "FAIL")
             return False
 
-        _log("Objective linter (7 ERROR / 2 WARN, zero aesthetic noise) and capture_ui.py --html verified.", "PASS")
+        _log("Objective linter (7 ERROR / 2 WARN, Vanilla CSS transition: all, zero aesthetic noise) and capture_ui.py --html verified.", "PASS")
         return True
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)

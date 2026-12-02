@@ -68,7 +68,7 @@ def _suggestion(rule_id: str) -> str:
         "a11y-icon-button-missing-label": "Add aria-label='...' or <span className='sr-only'>...</span> to describe button action",
         "ux-paste-blocking": "Remove preventDefault() from onPaste handler to allow user paste",
         "ux-viewport-zoom-disabled": "Remove user-scalable=no and maximum-scale=1 to allow user zooming (WCAG 1.4.4)",
-        "layout-thrashing-animation": "Animate transform/opacity for motion or specific paint properties (transition-colors, transition-shadow)",
+        "layout-thrashing-animation": "Name explicit properties (transform, opacity, colors) instead of transition-all or transition: all",
         "ux-form-control-unlabeled": "Add id/name matching a <label>, or add aria-label for assistive technology",
     }
     return suggestions.get(rule_id, "")
@@ -76,7 +76,12 @@ def _suggestion(rule_id: str) -> str:
 
 _HEX_RULE = re.compile(r"#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b")
 _HEX_EXCEPTION = re.compile(r"url\(#|stroke=['\"]#|fill=['\"]#none|currentColor")
-_THRASH_RULE = re.compile(r"\btransition-all\b|\btransition-\[(?:width|height|top|left|margin|padding)\]")
+_THRASH_RULE = re.compile(
+    r"\btransition-all\b"
+    r"|\btransition-\[(?:width|height|top|left|margin|padding)\]"
+    r"|\btransition(?:-property)?\s*:\s*[^;{}]*\b(?:all|width|height|top|left|margin|padding)\b",
+    re.IGNORECASE,
+)
 _IGNORE_RE = re.compile(r"lint-ui-(?:disable|ignore)|@lint-ignore")
 
 
@@ -205,7 +210,7 @@ def scan_file(file_path: str) -> List[Dict]:
         if _THRASH_RULE.search(line):
             findings.append(_finding(
                 file_path, line_num, "layout-thrashing-animation", "WARN",
-                "Layout-thrashing transition (transition-all or layout geometry property) detected.", stripped,
+                "Layout-thrashing transition (transition-all, transition: all, or layout geometry property) detected.", stripped,
             ))
 
     return findings

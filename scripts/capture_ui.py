@@ -197,7 +197,7 @@ def resolve_output_dir(output_dir=None, html_path=None) -> Path:
 
 def _capture_viewport(browser, target_url: str, width: int, height: int, is_mobile: bool,
                       label: str, screenshot_path: Path, skip_audit: bool,
-                      console_logs: list, page_errors: list):
+                      console_logs: list, page_errors: list, with_folds: bool = False):
     ctx = browser.new_context(viewport={"width": width, "height": height}, is_mobile=is_mobile)
     page = ctx.new_page()
     prefix = "[Mobile] " if is_mobile else ""
@@ -209,6 +209,22 @@ def _capture_viewport(browser, target_url: str, width: int, height: int, is_mobi
     audit = None if skip_audit else page.evaluate(DOM_UX_AUDIT_JS)
     page.screenshot(path=str(screenshot_path), full_page=True)
     print(f"Saved: {screenshot_path.as_posix()}")
+
+    if with_folds and not is_mobile:
+        # 첫 화면 폴드라인과 스크롤 시 고정 헤더 분리 상태를 분리 캡처
+        fold_path = screenshot_path.with_name(f"{screenshot_path.stem}_fold{screenshot_path.suffix}")
+        page.screenshot(path=str(fold_path), full_page=False)
+        print(f"Saved: {fold_path.as_posix()}")
+
+        max_scroll = page.evaluate("() => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)")
+        if max_scroll > 0:
+            page.evaluate("y => window.scrollTo(0, y)", min(height, max_scroll))
+            page.wait_for_timeout(150)
+            scrolled_path = screenshot_path.with_name(f"{screenshot_path.stem}_scrolled{screenshot_path.suffix}")
+            page.screenshot(path=str(scrolled_path), full_page=False)
+            print(f"Saved: {scrolled_path.as_posix()}")
+            page.evaluate("() => window.scrollTo(0, 0)")
+
     ctx.close()
     return audit
 
@@ -223,7 +239,7 @@ def _handle_missing_browser(reason: str, html_path: Path | None, allow_missing: 
 
 
 def capture_ui(url=None, html_file=None, output_dir=None, desktop_only=False,
-               skip_audit=False, allow_missing=False, advisory=False) -> int:
+               skip_audit=False, allow_missing=False, advisory=False, with_folds=False) -> int:
     html_path = Path(html_file).resolve() if html_file else None
     if html_path:
         if not html_path.is_file():
@@ -258,7 +274,7 @@ def capture_ui(url=None, html_file=None, output_dir=None, desktop_only=False,
                 return _handle_missing_browser(f"Chromium binary missing or failed to launch ({e}).", html_path, allow_missing)
 
             viewport_audits["desktop_1440"] = _capture_viewport(
-                browser, target_url, 1440, 900, False, "Desktop", desktop_file, skip_audit, console_logs, page_errors
+                browser, target_url, 1440, 900, False, "Desktop", desktop_file, skip_audit, console_logs, page_errors, with_folds=with_folds
             )
             if not desktop_only:
                 viewport_audits["mobile_375"] = _capture_viewport(
@@ -327,10 +343,12 @@ if __name__ == "__main__":
     parser.add_argument("--skip-audit", action="store_true", help="Save screenshots only without DOM UX audit receipt")
     parser.add_argument("--allow-missing", action="store_true", help="Exit 0 if Playwright or target server is unavailable")
     parser.add_argument("--advisory", action="store_true", help="Report UX findings without exiting with code 1")
+    parser.add_argument("--with-folds", action="store_true", help="Also capture desktop opening viewport (_fold.png) and scrolled state (_scrolled.png)")
     args = parser.parse_args()
 
     sys.exit(capture_ui(
         url=args.url, html_file=args.html, output_dir=args.output,
         desktop_only=args.desktop_only, skip_audit=args.skip_audit,
         allow_missing=args.allow_missing, advisory=args.advisory,
+        with_folds=args.with_folds,
     ))
